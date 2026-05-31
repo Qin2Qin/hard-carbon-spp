@@ -77,7 +77,8 @@ def test_build_dataset_roundtrips(tmp_path):
     seed_curated.build(curated)
     dataset = tmp_path / "dataset.csv"
     review = tmp_path / "to_review.csv"
-    build(curated, tmp_path / "missing_extracted.jsonl", dataset, review)
+    build(curated, tmp_path / "missing_native.jsonl",
+          tmp_path / "missing_extracted.jsonl", dataset, review)
     import pandas as pd
     df = pd.read_csv(dataset)
     assert len(df) == 5

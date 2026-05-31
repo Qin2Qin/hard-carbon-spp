@@ -33,10 +33,12 @@ relationships are the hypotheses the dataset is built to test.
 
 Two sources, kept in separate files and never mixed in the analysis:
 
-**`data/dataset.csv` — real, verified.** Rows transcribed from papers, every value
-traced to a table or figure with a quote. Currently 5 rows from the Titirici EES
-2020 mechanism paper (the glucose pyrolysis series, [10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)).
-This grows as `src/extract.py` runs over more PDFs.
+**`data/dataset.csv` — real, traceable.** 18 rows from 11 papers, every value quoted
+from a table or figure. 5 are human-verified (the Titirici EES 2020 glucose series,
+[10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)); the other 13 were read
+directly from the downloaded PDFs (`src/seed_literature.py`) and are flagged for human
+verification in `to_review.csv`. Precursors span sugar, cellulose, lignin, and whole
+biomass (pinecone, rosewood, waste wood). It grows as more PDFs are processed.
 
 **`data/synthetic_dataset.csv` — synthetic, labelled.** 120 rows generated from
 documented literature priors. Every row carries `origin=synthetic_demo`,
@@ -99,19 +101,22 @@ pip install -r requirements.txt
 
 python -m src.expand_sources --max 40      # grow the bibliography from OpenAlex
 python -m src.fetch_pdfs --oa-only         # download open-access PDFs
-python -m src.seed_curated                 # write the 5 verified EES rows
+python -m src.seed_curated                 # 5 human-verified EES rows
+python -m src.seed_literature              # 13 rows read from the downloaded PDFs
 python -m src.make_synthetic --n 120       # write the synthetic demo set
 python -m src.build_dataset                # -> data/dataset.csv + to_review.csv
 python -m src.analyze                      # -> figures/ + sanity_checks.csv
 pytest                                     # 29 tests
 ```
 
-Live extraction needs a key. Copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`,
-put PDFs in `data/raw/`, then:
+The automated extractor (`src/extract.py`) scales this beyond the 13 hand-read rows.
+It supports two backends via `.env`: `EXTRACT_PROVIDER=anthropic` (`ANTHROPIC_API_KEY`)
+or `EXTRACT_PROVIDER=openrouter` (`OPENROUTER_API_KEY`, any model, e.g. a Claude or
+DeepSeek model). Then:
 
 ```bash
 python -m src.extract --dry-run            # show which PDFs map to which sources
-python -m src.extract                      # PDF -> schema-valid rows in extracted.jsonl
+python -m src.extract --workers 5          # PDFs -> schema-valid rows in extracted.jsonl
 ```
 
 For paywalled PDFs, set `WILEY_TDM_TOKEN` / `ELSEVIER_API_KEY` (Imperial library
@@ -151,6 +156,15 @@ data.
 
 ![capacity drivers](figures/06_shap_capacity.png)
 
+**Real data, overlaid and honest.** The 18 extracted rows (gold stars on the figures)
+land in the productive 1100-1600 C band, with optimised or doped samples (vanadium-glucose
+420 mAh/g, waste-wood 430 mAh/g) above the synthetic average, as published optima should
+be. One caveat shows up at once: across the 4 rows that report d002, the spacing
+correlates *positively* with temperature (r = +0.89), the wrong sign, because a lignin
+sample at 1300 C has an unusually wide 0.43 nm spacing. That is the cross-study confounder
+in action. A trend that holds within one precursor breaks when precursors are pooled,
+which is exactly why headline comparisons stay within similar conditions.
+
 ---
 
 ## Sanity checks double as QA
@@ -172,9 +186,10 @@ and writes `figures/sanity_checks.csv`. All six reproduce on the synthetic set:
 
 ## Limitations
 
-- **n is small.** 5 verified real rows so far. Headline numbers come from the
-  synthetic demo set and are illustrative. The pipeline is the deliverable; the
-  dataset scales as the extractor runs over the 14 downloaded PDFs and beyond.
+- **n is small.** 18 real rows from 11 papers (5 human-verified, 13 awaiting
+  verification). Headline model numbers come from the synthetic demo set and are
+  illustrative. The pipeline is the deliverable; the dataset scales as the extractor
+  runs over the 24 downloaded PDFs and beyond.
 - **Cross-study confounders are real.** Capacities are only comparable within
   similar testing conditions. The schema records cell type, current density,
   voltage window and electrolyte for exactly this reason, and `validate.py` flags
@@ -196,8 +211,9 @@ hard-carbon-spp/
 ├── data/
 │   ├── sources.csv            48 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 hand-verified rows (provenance in src/seed_curated.py)
+│   ├── native_extracted.jsonl 13 rows read from the PDFs (src/seed_literature.py)
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
-│   ├── dataset.csv            validated real dataset
+│   ├── dataset.csv            validated real dataset (18 rows, 11 papers)
 │   ├── to_review.csv          rows needing human eyes
 │   ├── pdf_fetch_log.csv      what downloaded, what needs manual access
 │   └── raw/                   PDFs (gitignored)
@@ -208,6 +224,7 @@ hard-carbon-spp/
 │   ├── extract.py             PDF -> LLM -> schema JSON with provenance
 │   ├── validate.py            range/confounder flags, dedup, review split
 │   ├── seed_curated.py        verified seed rows
+│   ├── seed_literature.py     native PDF-read rows (provenance in code)
 │   ├── make_synthetic.py      literature-prior demo generator
 │   ├── build_dataset.py       JSONL -> dataset.csv
 │   └── analyze.py             EDA + sanity checks + SHAP + figures

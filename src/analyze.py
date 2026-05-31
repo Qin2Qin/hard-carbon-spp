@@ -135,7 +135,7 @@ def fig_capacity_vs_temperature(syn, real, out):
         rr = real.dropna(subset=["reversible_capacity_mAhg"])
         ax.scatter(rr.pyrolysis_temp_C, rr.reversible_capacity_mAhg, s=150,
                    marker="*", color=REAL_COLOR, edgecolor="black", zorder=5,
-                   label="real (EES 2020, verified)")
+                   label=f"real literature (n={len(rr)})")
     ax.set_xlabel("pyrolysis temperature (C)")
     ax.set_ylabel("capacity (mAh/g)")
     ax.set_title("Capacity vs pyrolysis temperature\nrise then decline; plateau grows with T")
@@ -161,7 +161,7 @@ def fig_ice_vs_ssa(syn, real, out):
     if len(real):
         rr = real.dropna(subset=["ice_pct", "bet_ssa_m2g"])
         ax.scatter(rr.bet_ssa_m2g, rr.ice_pct, s=150, marker="*", color=REAL_COLOR,
-                   edgecolor="black", zorder=5, label="real (EES 2020 G1000)")
+                   edgecolor="black", zorder=5, label=f"real literature (n={len(rr)})")
     ax.set_xscale("symlog")
     ax.set_xlabel("BET SSA (m2/g)"); ax.set_ylabel("initial coulombic efficiency (%)")
     ax.set_title("ICE rises as surface area falls (less SEI loss)")

@@ -39,10 +39,10 @@ def load_jsonl(path: Path) -> list[dict]:
     return rows
 
 
-def build(curated: Path, extracted: Path, out_dataset: Path, out_review: Path):
-    records = load_jsonl(curated) + load_jsonl(extracted)
+def build(curated: Path, native: Path, extracted: Path, out_dataset: Path, out_review: Path):
+    records = load_jsonl(curated) + load_jsonl(native) + load_jsonl(extracted)
     if not records:
-        print("No input records. Run src.seed_curated and/or src.extract first.")
+        print("No input records. Run src.seed_curated / src.seed_literature / src.extract first.")
         return
 
     valid, report = validate_records(records)
@@ -77,11 +77,12 @@ def build(curated: Path, extracted: Path, out_dataset: Path, out_review: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--curated", type=Path, default=Path("data/curated_seed.jsonl"))
+    ap.add_argument("--native", type=Path, default=Path("data/native_extracted.jsonl"))
     ap.add_argument("--extracted", type=Path, default=Path("data/extracted.jsonl"))
     ap.add_argument("--dataset", type=Path, default=Path("data/dataset.csv"))
     ap.add_argument("--review", type=Path, default=Path("data/to_review.csv"))
     args = ap.parse_args()
-    build(args.curated, args.extracted, args.dataset, args.review)
+    build(args.curated, args.native, args.extracted, args.dataset, args.review)
 
 
 if __name__ == "__main__":
