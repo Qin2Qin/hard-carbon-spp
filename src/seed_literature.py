@@ -109,7 +109,7 @@ LITERATURE: list[dict] = [
                            "capacities up to 289 mAh g-1, an ICE of >85%, and a CE of "
                            "98%.' Specific temp for the best sample not isolated -> null.")),
 
-    # --- Industrial lignin, robust SEI, Carbon Energy 2024, 10.1002/cey2.538 ---
+    # --- Industrial lignin, stable SEI, Carbon Energy 2024, 10.1002/cey2.538 ---
     dict(doi="10.1002/cey2.538",
          title="Lignin-derived hard carbon anode with a robust solid electrolyte interphase for boosted sodium storage performance",
          year=2024, precursor="industrial lignin (H-1400BW)", precursor_class="lignin",

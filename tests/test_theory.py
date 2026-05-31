@@ -1,8 +1,8 @@
-"""Tests for the mechanistic model and the analysis harness.
+"""Tests for the mechanistic model and the analysis sanity checks.
 
 These pin the physics the model is supposed to encode (so a careless edit to the
-parameters cannot silently break the shapes) and check that the sanity harness
-runs and passes on the model's output.
+parameters cannot silently break the shapes) and check that the sanity checks
+run and pass on the model's output.
 """
 
 import pandas as pd
