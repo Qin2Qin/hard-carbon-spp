@@ -162,13 +162,21 @@ def fetch_wiley(doi: str, dest: Path) -> bool:
     if not token:
         return False
     url = f"https://api.wiley.com/onlinelibrary/tdm/v1/articles/{urllib.parse.quote(doi)}"
-    try:
-        data = _get(url, headers={"Wiley-TDM-Client-Token": token}, binary=True)
-        if data[:4] == b"%PDF":
-            dest.write_bytes(data)
-            return True
-    except urllib.error.URLError:
-        pass
+    # Wiley TDM rate-limits to ~3 req/s; back off and retry on transient failures.
+    for attempt in range(4):
+        try:
+            data = _get(url, headers={"Wiley-TDM-Client-Token": token}, binary=True)
+            if data[:4] == b"%PDF":
+                dest.write_bytes(data)
+                return True
+            return False  # got a non-PDF (e.g. not entitled); no point retrying
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503):       # throttled; wait and retry
+                time.sleep(2 * (attempt + 1))
+                continue
+            return False
+        except urllib.error.URLError:
+            time.sleep(1.5)
     return False
 
 
