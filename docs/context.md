@@ -1,20 +1,18 @@
-# Project context: the Titirici group and the UROP
+# Field context: sustainable hard carbon for sodium-ion batteries
 
-Background for the interview. Not part of the pipeline.
+Background on the science and the literature this repo sits in. Not part of the pipeline.
 
-## The role
+## Why this field
 
-UROP in Prof Magda Titirici's group, Department of Chemical Engineering, Imperial
-(South Kensington). Supervisors: Dr Monaly Depala and Dr Kamogelo Modisane. Funded by
-a Faraday Institution grant. The work has two parts.
+Sodium-ion batteries are the low-cost, abundant-element alternative to lithium-ion for
+grid storage and entry-level EVs. Their anode of choice is hard carbon: disordered,
+non-graphitising carbon that stores sodium where graphite cannot. The sustainable
+version makes that hard carbon from biomass waste instead of fossil precursors.
 
-1. Scale up a hard carbon anode the group already developed, send it to partners and
-   national facilities for multi-layer pouch cells, build a pack, and run an off-grid
-   streetlight demonstrator in September.
-2. Materials discovery: purification and synthesis routes that turn variable biomass
-   into a consistent, high-performance anode.
-
-Part 2 is the structure-process-property problem this repo addresses.
+The open problem is consistency. Variable biomass gives variable carbon, and turning a
+messy feedstock into one reliable anode is what stands between lab results and
+industrial scale. That is a structure-process-property mapping problem, and this repo
+explores it as a data problem.
 
 ## The science
 
@@ -28,7 +26,7 @@ model, [10.1039/D4EE06029F](https://doi.org/10.1039/D4EE06029F)) refines the pla
 into accumulation then pore-filling and argues intercalation plays a minor role. This
 repo's model uses the established two-reservoir picture as its baseline.
 
-## The consistency problem (why the project exists)
+## The consistency problem (why this exploration exists)
 
 Lignocellulosic biomass varies in cellulose, hemicellulose and lignin content, and
 each component pyrolyses differently. Across four common feedstocks the crystalline
@@ -36,22 +34,25 @@ cellulose content runs from 20% (rice husk) to 65% (bamboo), and that drives dif
 microstructures and different capacities from the same furnace program. Reported
 carbon yields sit at 30-45%. Getting one consistent anode out of variable feedstock is
 the barrier to industrial scale, and it is a mapping from synthesis and structure to
-performance. This is the second UROP component.
+performance. That mapping is what the dataset here is built to test.
 
-## The group's people and work
+## Groups and people working on this
 
-- Prof Magda Titirici: Chair in Sustainable Energy Materials, moved to Imperial in 2019.
-- Dr Heather Au: glucose hydrothermal carbonisation then pyrolysis at 1500 C; lead on
-  the revised mechanistic model (Wakeham award 2022) and the cross-alkali-ion study
+The Titirici group at Imperial College London is one of the central groups on
+sustainable hard carbon, and much of the mechanistic and scale-up literature cited here
+comes from it.
+
+- Magda Titirici: Chair in Sustainable Energy Materials, moved to Imperial in 2019;
+  sustainable carbons for energy storage.
+- Heather Au: glucose hydrothermal carbonisation then pyrolysis at 1500 C; lead on the
+  revised mechanistic model and a cross-alkali-ion study
   ([10.1002/adma.202304091](https://doi.org/10.1002/adma.202304091)).
 - Hande Alptekin: SEI formation in micro-mesoporous hard carbons and the
   structural-changes work.
-- Emma Antonio: scaling UK-waste-derived hard carbon toward a spin-out, with half-cells,
-  single-layer pouch cells, and techno-economic and life-cycle assessment.
-- Dr Monaly Depala: Materials PhD at Imperial, won best scientific content of a lecture
-  at the 2024 Postgraduate Research Day; the corresponding supervisor for the UROP.
-- Dr Kamogelo Modisane: food waste (cassava peels, plantain skins) into hard carbon,
-  paired with sodium and African minerals such as iron and vanadium, for pouch cells.
+- Emma Antonio: scaling UK-waste-derived hard carbon, with half-cells, single-layer
+  pouch cells, and techno-economic and life-cycle assessment.
+- Kamogelo Modisane: food waste (cassava peels, plantain skins) into hard carbon,
+  paired with sodium and minerals such as iron and vanadium, for pouch cells.
 
 Selected papers (DOIs):
 
@@ -71,9 +72,9 @@ Selected papers (DOIs):
 - NEXGENNA (Faraday Institution): scaling sustainable hard carbon to kg scale, pouch
   cells at the University of St Andrews facility, with cost and environmental assessment.
 
-## The data approach is already in the field
+## The field is already going data-driven
 
-The group's question is being treated as a data problem.
+The consistency question is increasingly treated as a data problem.
 
 - Machine learning prediction of reversible capacities of a biomass-derived hard carbon
   anode. RSC Sustainability 2025. [10.1039/D5SU00360A](https://doi.org/10.1039/d5su00360a).
@@ -96,24 +97,15 @@ Hard carbon is the anode across commercial sodium-ion cells. CATL's Naxtra (anno
 2025, mass production planned) uses a hard carbon anode at 175 Wh/kg. Faradion reaches
 160 Wh/kg with hard carbon. HiNa uses an anthracite-based carbon. Full cells pairing
 hard carbon with layered-oxide or Prussian-blue cathodes reach roughly 200-235 Wh/kg.
-The group's work feeds a live supply chain.
+The science feeds a live supply chain.
 
 ## How this repo fits
 
-hard-carbon-spp pulls synthesis, structure and electrochemistry out of the literature
-with a DOI and a quoted source on every value, validates each row against a schema, and
-ranks the drivers of capacity and ICE. It holds 27 real rows so far across 17 papers,
-backed by an 858-paper bibliography, with cross-study confounders, so it gives
-direction rather than prediction. It grows as more papers and the group's own
-measurements come in.
-
-## Interview line
-
-Their bottleneck is consistency from variable biomass, which is a
-structure-process-property data problem. I built a reproducible pipeline that pulls
-that data from the literature with provenance and validation, assembled a clean
-dataset, and ranked which synthesis and structural variables drive plateau capacity and
-ICE. It is small and the cross-study confounders are real, so I treat it as direction
-and as infrastructure that scales with more data, including the group's own. The same
-descriptor set the recent ML papers use is what the schema captures, so the dataset is
-the clean-data layer those models need.
+hard-carbon-spp is a personal exploration of that structure-process-property question.
+It pulls synthesis, structure and electrochemistry out of the literature with a DOI and
+a quoted source on every value, validates each row against a schema, and ranks the
+drivers of capacity and ICE. It holds 183 real rows across 58 papers, backed by an
+858-paper bibliography, with real cross-study confounders, so it gives direction rather
+than prediction. The descriptor set it captures is the same one the recent
+machine-learning papers use, so it doubles as the clean-data layer those models need.
+It grows as more papers come in.

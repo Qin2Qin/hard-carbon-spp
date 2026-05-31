@@ -6,12 +6,13 @@ This repo extracts **synthesis → structure → electrochemistry** from the har
 literature, validates every row, and ranks the variables that drive reversible
 capacity, plateau capacity, and initial coulombic efficiency (ICE).
 
-The [Titirici group](https://www.titiricigroup.com) at Imperial works on turning
-variable biomass into a consistent, high-performance anode. That is a
-structure-process-property mapping problem. Here it is treated as a data problem:
+Groups working on sustainable sodium-ion anodes, like the
+[Titirici group](https://www.titiricigroup.com) at Imperial, are trying to turn
+variable biomass into a consistent, high-performance hard carbon. That is a
+structure-process-property mapping problem. This repo explores it as a data problem:
 build a clean, traceable dataset and see what it says.
 
-Background on the group, the role, and the related literature is in
+Background on the field, the groups working on it, and the related literature is in
 [docs/context.md](docs/context.md).
 
 **Jump to:** [Background](#background) · [Dataset](#the-dataset) ·
