@@ -179,6 +179,86 @@ LITERATURE: list[dict] = [
          provenance_quote=("'The optimized semicoke-based hard carbon shows both a high "
                            "initial Coulombic efficiency of 81% and a specific capacity of "
                            "307 mAh g-1'. Carbonisation temp / current not stated here -> null.")),
+
+    # --- Sucrose HC temperature series, J. Mater. Chem. A 2016, 10.1039/c6ta04273b ---
+    # A clean single-study volcano: capacity peaks at 1600 C, declines by 2000 C.
+    dict(doi="10.1039/c6ta04273b",
+         title="Combination of solid state NMR and DFT calculation to elucidate the state of sodium in hard carbon electrodes",
+         year=2016, precursor="sucrose (HC-700)", precursor_class="sugar",
+         pyrolysis_temp_C=700.0, reversible_capacity_mAhg=193.0,
+         source_table_or_figure="text; Table 1",
+         verified=False, extraction_confidence=0.8,
+         cycling_note="initial irreversible capacity 98 mAh/g (ICE not recorded to avoid deriving it)",
+         provenance_quote=("'The HC samples were prepared from sucrose'; 'The total charge "
+                           "(desodiation) capacity of the cell of HC-700 is 193 mA h g-1.'")),
+    dict(doi="10.1039/c6ta04273b",
+         title="Combination of solid state NMR and DFT calculation to elucidate the state of sodium in hard carbon electrodes",
+         year=2016, precursor="sucrose (HC-1600)", precursor_class="sugar",
+         pyrolysis_temp_C=1600.0, reversible_capacity_mAhg=302.0,
+         source_table_or_figure="text; Table 1",
+         verified=False, extraction_confidence=0.8,
+         cycling_note="initial irreversible capacity 64 mAh/g",
+         provenance_quote="'The highest capacity of 302 mA h g-1 was achieved for a HC-1600 cell.'"),
+    dict(doi="10.1039/c6ta04273b",
+         title="Combination of solid state NMR and DFT calculation to elucidate the state of sodium in hard carbon electrodes",
+         year=2016, precursor="sucrose (HC-2000)", precursor_class="sugar",
+         pyrolysis_temp_C=2000.0, reversible_capacity_mAhg=139.0,
+         source_table_or_figure="text; Table 1",
+         verified=False, extraction_confidence=0.8,
+         cycling_note="initial irreversible capacity 45 mAh/g; over-ordering above 1600 C cuts capacity",
+         provenance_quote="'At HC-2000, the desodiation capacity decreased considerably to 139 mA h g-1.'"),
+
+    # --- Ultra-microporous HC, Nano-Micro Lett. 2021, 10.1007/s40820-020-00587-y ---
+    dict(doi="10.1007/s40820-020-00587-y",
+         title="From micropores to ultra-micropores inside hard carbon: toward enhanced capacity in sodium-ion storage",
+         year=2021, precursor="carbon via molten diffusion-carbonization (LCGC)",
+         precursor_class="non-biomass",
+         current_density_mAg=30.0, reversible_capacity_mAhg=346.0, ice_pct=80.6,
+         closed_pore_note="~90% of capacity below 1 V (ultra-micropores, high plateau)",
+         source_table_or_figure="Abstract; text",
+         verified=False, extraction_confidence=0.6,
+         cycling_note="carbonisation temperature not isolated from read text -> temp null",
+         provenance_quote=("'the designed carbon anode displays an enhanced capacity of 346 "
+                           "mAh g-1 at 30 mA g-1 with a high ICE value of ~80.6% and most of "
+                           "the capacity (~90%) is below 1 V.'")),
+
+    # --- Electrolyte-desolvation HC, Nat. Commun. 2024, 10.1038/s41467-024-47522-y ---
+    dict(doi="10.1038/s41467-024-47522-y",
+         title="Consummating ion desolvation in hard carbon anodes for reversible sodium storage",
+         year=2024, precursor="hard carbon (electrolyte-optimised)", precursor_class="non-biomass",
+         cell_type="half", current_density_mAg=20.0,
+         reversible_capacity_mAhg=311.0, ice_pct=98.21,
+         source_table_or_figure="text",
+         verified=False, extraction_confidence=0.55,
+         cycling_note="ICE is electrolyte-/aging-engineered, not structural -> outlier vs the SSA-ICE trend",
+         provenance_quote=("'the average ICE reaches 98.21% ... at 20 mA g-1'; 'a high "
+                           "reversible capacity of 311.0 mAh g-1 based on the anode mass'.")),
+
+    # --- Review-cited rows: number stated by the review, original work referenced. Flagged. ---
+    dict(doi="10.20517/energymater.2024.63",
+         title="A review of the preparation and characterization techniques for closed pores in hard carbon and their functions in sodium-ion batteries",
+         year=2024, precursor="phenolic resin (PF-HCS, cited in review)", precursor_class="non-biomass",
+         pyrolysis_temp_C=1250.0, reversible_capacity_mAhg=311.0,
+         source_table_or_figure="review text (cited work)",
+         verified=False, extraction_confidence=0.5,
+         cycling_note="review-cited result (phenolic resin HC microspheres, Wang et al.), not the review's own measurement",
+         provenance_quote="Review: 'The PF-HCSs carbonized at 1,250 C achieve a reversible capacity of up to 311 mAh g-1.'"),
+    dict(doi="10.20517/energymater.2024.63",
+         title="A review of the preparation and characterization techniques for closed pores in hard carbon and their functions in sodium-ion batteries",
+         year=2024, precursor="polymer (MW-HC, microwave pyrolysis, cited in review)", precursor_class="non-biomass",
+         pyrolysis_temp_C=900.0, reversible_capacity_mAhg=344.0,
+         source_table_or_figure="review text (cited work)",
+         verified=False, extraction_confidence=0.5,
+         cycling_note="review-cited result (microwave-pyrolysis HC), not the review's own measurement",
+         provenance_quote="Review: 'MW-HC carbonized at 900 C exhibited a reversible specific capacity of 344 mAh g-1.'"),
+    dict(doi="10.1002/cey2.196",
+         title="Understanding of the sodium storage mechanism in hard carbon anodes",
+         year=2022, precursor="hard carbon (cited in review)", precursor_class="non-biomass",
+         pyrolysis_temp_C=1500.0, reversible_capacity_mAhg=386.0,
+         source_table_or_figure="review text (cited work)",
+         verified=False, extraction_confidence=0.5,
+         cycling_note="review-cited result; precursor not isolated from the read text",
+         provenance_quote="Review: 'after carbonization at 1500 C, the hard carbon anode delivered a larger reversible capacity of 386 mAh g-1'."),
 ]
 
 

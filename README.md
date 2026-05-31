@@ -12,6 +12,15 @@ Imperial. Their applied problem: turn highly variable biomass into a consistent,
 high-performance anode. That is a structure-process-property mapping problem, so
 this repo treats it as a data problem.
 
+**Jump to:** [Science](#the-science-in-one-paragraph) ·
+[Data](#data-honestly) · [Pipeline](#pipeline) · [Schema](#the-schema-is-the-contract) ·
+[Run it](#how-to-run) · [Findings](#findings) · [Limitations](#limitations) ·
+[Layout](#repo-structure)
+
+**TL;DR:** 26 real rows from 17 papers (every value quoted, 5 human-verified), plus a
+labelled 120-row synthetic set the analysis recovers the known physics from. Read
+[Data, honestly](#data-honestly) for the real-vs-synthetic split, then `pytest`.
+
 ---
 
 ## The science in one paragraph
@@ -33,14 +42,15 @@ relationships are the hypotheses the dataset is built to test.
 
 Two sources, kept in separate files and never mixed in the analysis:
 
-**`data/dataset.csv` — real, traceable.** 18 rows from 11 papers, every value quoted
+**`data/dataset.csv`: real, traceable.** 26 rows from 17 papers, every value quoted
 from a table or figure. 5 are human-verified (the Titirici EES 2020 glucose series,
-[10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)); the other 13 were read
+[10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)); the other 21 were read
 directly from the downloaded PDFs (`src/seed_literature.py`) and are flagged for human
-verification in `to_review.csv`. Precursors span sugar, cellulose, lignin, and whole
-biomass (pinecone, rosewood, waste wood). It grows as more PDFs are processed.
+verification in `to_review.csv`. Precursors span sugar, cellulose, lignin, whole
+biomass (pinecone, rosewood, waste wood), and non-biomass (semicoke, phenolic resin).
+It grows as more PDFs are processed.
 
-**`data/synthetic_dataset.csv` — synthetic, labelled.** 120 rows generated from
+**`data/synthetic_dataset.csv`: synthetic, labelled.** 120 rows generated from
 documented literature priors. Every row carries `origin=synthetic_demo`,
 `verified=false`, and the sentinel DOI `10.0000/synthetic`. No real paper's numbers
 are invented. It exists so the analysis and the sanity-check harness can run at
@@ -49,7 +59,7 @@ synthetic set validates the analysis code. It is not a result about real carbons
 The real evidence is `dataset.csv`.
 
 The bibliography (`data/sources.csv`) holds 48 real papers, harvested and
-DOI-validated from OpenAlex. 14 are downloaded locally (open access, no login).
+DOI-validated from OpenAlex. 23 are downloaded locally (open access plus a Wiley text-mining token).
 
 ---
 
@@ -65,13 +75,13 @@ sources.csv ──▶ fetch_pdfs ──▶ extract ──▶ validate ──▶ 
 | Seed | `data/sources.csv` | Curated + OpenAlex-harvested DOIs, titles, precursors |
 | Grow | `src/expand_sources.py` | Title-search OpenAlex for OA papers, append new DOIs |
 | Fetch | `src/fetch_pdfs.py` | OA via OpenAlex/Unpaywall; Elsevier/Wiley TDM tokens; manual worklist |
-| Extract | `src/extract.py` | PDF text -> Claude forced-tool call -> schema JSON, provenance attached |
+| Extract | `src/extract.py` | PDF text -> LLM forced-tool call -> schema JSON, provenance attached |
 | Validate | `src/validate.py` | Range/confounder/consistency flags, dedup, human-review split |
 | Build | `src/build_dataset.py` | JSONL -> validated `dataset.csv` + `to_review.csv` |
 | Analyze | `src/analyze.py` | EDA, physics sanity checks, SHAP model, figures |
 
-Two extra pieces: `src/seed_curated.py` (hand-verified seed rows) and
-`src/make_synthetic.py` (the synthetic demo set).
+Three more pieces: `src/seed_curated.py` (verified seed rows), `src/seed_literature.py`
+(rows read from the PDFs), and `src/make_synthetic.py` (the synthetic demo set).
 
 ---
 
@@ -102,14 +112,14 @@ pip install -r requirements.txt
 python -m src.expand_sources --max 40      # grow the bibliography from OpenAlex
 python -m src.fetch_pdfs --oa-only         # download open-access PDFs
 python -m src.seed_curated                 # 5 human-verified EES rows
-python -m src.seed_literature              # 13 rows read from the downloaded PDFs
+python -m src.seed_literature              # 21 rows read from the downloaded PDFs
 python -m src.make_synthetic --n 120       # write the synthetic demo set
 python -m src.build_dataset                # -> data/dataset.csv + to_review.csv
 python -m src.analyze                      # -> figures/ + sanity_checks.csv
 pytest                                     # 29 tests
 ```
 
-The automated extractor (`src/extract.py`) scales this beyond the 13 hand-read rows.
+The automated extractor (`src/extract.py`) scales this beyond the 21 hand-read rows.
 It supports two backends via `.env`: `EXTRACT_PROVIDER=anthropic` (`ANTHROPIC_API_KEY`)
 or `EXTRACT_PROVIDER=openrouter` (`OPENROUTER_API_KEY`, any model, e.g. a Claude or
 DeepSeek model). Then:
@@ -132,13 +142,13 @@ streamlit run app.py    # filter by precursor/temperature, target-capacity looku
 
 ## Findings
 
-Run on the synthetic set at scale, with the verified EES points overlaid. On the
-real data these are directional with n=5; on the synthetic data they hold by
-construction, which is what tells us the analysis code is correct.
+Run on the synthetic set at scale, with the 26 real points overlaid. The real data is
+directional (n=26, 17 papers, with cross-study confounds); the synthetic data holds the
+relationships by construction, which is what tells us the analysis code is correct.
 
 **Capacity vs pyrolysis temperature.** A rise-then-decline, peaking near 1450 C.
-Plateau capacity climbs with temperature. The two verified EES points land on the
-trend, with G1500 (293 mAh/g) on the binned-mean line.
+Plateau capacity climbs with temperature. The 19 real capacity points span 700-2000 C
+and trace the same rise-then-fall, a single-study sucrose series anchoring both ends.
 
 ![capacity vs temperature](figures/03_capacity_vs_temperature.png)
 
@@ -156,10 +166,10 @@ data.
 
 ![capacity drivers](figures/06_shap_capacity.png)
 
-**Real data, overlaid and honest.** The 18 extracted rows (gold stars on the figures)
-land in the productive 1100-1600 C band, with optimised or doped samples (vanadium-glucose
-420 mAh/g, waste-wood 430 mAh/g) above the synthetic average, as published optima should
-be. One caveat shows up at once: across the 4 rows that report d002, the spacing
+**Real data, overlaid and honest.** The 26 extracted rows (gold stars on the figures)
+trace the volcano on their own: a sucrose series spans 700 C (193 mAh/g) to 2000 C (139),
+bracketing optimised samples that peak at 1300-1600 C (vanadium-glucose 420 mAh/g,
+waste-wood 430 mAh/g). One caveat shows up at once: across the 4 rows that report d002, the spacing
 correlates *positively* with temperature (r = +0.89), the wrong sign, because a lignin
 sample at 1300 C has an unusually wide 0.43 nm spacing. That is the cross-study confounder
 in action. A trend that holds within one precursor breaks when precursors are pooled,
@@ -186,7 +196,7 @@ and writes `figures/sanity_checks.csv`. All six reproduce on the synthetic set:
 
 ## Limitations
 
-- **n is small.** 18 real rows from 11 papers (5 human-verified, 13 awaiting
+- **n is small.** 26 real rows from 17 papers (5 human-verified, 21 awaiting
   verification). Headline model numbers come from the synthetic demo set and are
   illustrative. The pipeline is the deliverable; the dataset scales as the extractor
   runs over the 24 downloaded PDFs and beyond.
@@ -211,9 +221,9 @@ hard-carbon-spp/
 ├── data/
 │   ├── sources.csv            48 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 hand-verified rows (provenance in src/seed_curated.py)
-│   ├── native_extracted.jsonl 13 rows read from the PDFs (src/seed_literature.py)
+│   ├── native_extracted.jsonl 21 rows read from the PDFs (src/seed_literature.py)
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
-│   ├── dataset.csv            validated real dataset (18 rows, 11 papers)
+│   ├── dataset.csv            validated real dataset (26 rows, 17 papers)
 │   ├── to_review.csv          rows needing human eyes
 │   ├── pdf_fetch_log.csv      what downloaded, what needs manual access
 │   └── raw/                   PDFs (gitignored)

@@ -32,8 +32,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REAL_COLOR = "#d9a400"   # gold, for the verified literature points
+REAL_COLOR = "#d9a400"   # gold, for the real literature points
 SYN_COLOR = "#3b6ea5"    # blue, for synthetic demo
+
+# Minimal house style: no top/right spines, no legend frame, restrained sizes.
+plt.rcParams.update({
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.titlesize": 11, "axes.labelsize": 9.5, "font.size": 9,
+    "legend.frameon": False, "figure.dpi": 120, "savefig.dpi": 120,
+})
 
 DESCRIPTORS = ["pyrolysis_temp_C", "pyrolysis_dwell_h", "d002_nm", "id_ig",
                "bet_ssa_m2g", "current_density_mAg"]
@@ -99,7 +106,7 @@ def fig_missingness(real, syn, out):
     ax.set_ylabel("fraction reported")
     ax.set_title("Reported-value coverage by field")
     ax.legend()
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
 def fig_corr_heatmap(syn, out):
@@ -114,33 +121,30 @@ def fig_corr_heatmap(syn, out):
         for j in range(len(cols)):
             ax.text(j, i, f"{corr.iloc[i, j]:.2f}", ha="center", va="center",
                     fontsize=7, color="black" if abs(corr.iloc[i, j]) < 0.6 else "white")
-    ax.set_title("Correlations (synthetic demo)")
+    ax.set_title("Descriptor correlations (synthetic)")
     fig.colorbar(im, fraction=0.046, pad=0.04)
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
 def fig_capacity_vs_temperature(syn, real, out):
-    fig, ax = plt.subplots(figsize=(8, 5.2))
-    ax.scatter(syn.pyrolysis_temp_C, syn.reversible_capacity_mAhg, s=22,
-               alpha=0.45, color=SYN_COLOR, label="synthetic: reversible")
-    ax.scatter(syn.pyrolysis_temp_C, syn.plateau_capacity_mAhg, s=18, alpha=0.35,
-               color="#7aa6c2", marker="^", label="synthetic: plateau")
-    # binned mean of reversible capacity
+    fig, ax = plt.subplots(figsize=(7, 4.4))
+    ax.scatter(syn.pyrolysis_temp_C, syn.reversible_capacity_mAhg, s=16,
+               alpha=0.3, color=SYN_COLOR, label="synthetic")
     bins = np.arange(900, 2000, 150)
     syn["_b"] = pd.cut(syn.pyrolysis_temp_C, bins)
     m = syn.groupby("_b", observed=True).agg(
         t=("pyrolysis_temp_C", "mean"), c=("reversible_capacity_mAhg", "mean"))
-    ax.plot(m.t, m.c, color="#16324f", lw=2.2, label="binned mean (reversible)")
+    ax.plot(m.t, m.c, color="#16324f", lw=2, label="synthetic mean")
     if len(real):
         rr = real.dropna(subset=["reversible_capacity_mAhg"])
-        ax.scatter(rr.pyrolysis_temp_C, rr.reversible_capacity_mAhg, s=150,
+        ax.scatter(rr.pyrolysis_temp_C, rr.reversible_capacity_mAhg, s=110,
                    marker="*", color=REAL_COLOR, edgecolor="black", zorder=5,
-                   label=f"real literature (n={len(rr)})")
+                   label=f"real (n={len(rr)})")
     ax.set_xlabel("pyrolysis temperature (C)")
-    ax.set_ylabel("capacity (mAh/g)")
-    ax.set_title("Capacity vs pyrolysis temperature\nrise then decline; plateau grows with T")
-    ax.legend(fontsize=8)
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    ax.set_ylabel("reversible capacity (mAh/g)")
+    ax.set_title("Reversible capacity vs pyrolysis temperature")
+    ax.legend()
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
 def fig_plateau_vs_structure(syn, out):
@@ -151,8 +155,8 @@ def fig_plateau_vs_structure(syn, out):
     axes[1].scatter(syn.bet_ssa_m2g, syn.plateau_capacity_mAhg, s=22, alpha=0.5, color=SYN_COLOR)
     axes[1].set_xlabel("BET SSA (m2/g)"); axes[1].set_ylabel("plateau capacity (mAh/g)")
     axes[1].set_xscale("symlog"); axes[1].set_title("Plateau vs surface area")
-    fig.suptitle("Plateau capacity vs structure (synthetic demo)")
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    fig.suptitle("Plateau capacity vs structure (synthetic)")
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
 def fig_ice_vs_ssa(syn, real, out):
@@ -164,9 +168,9 @@ def fig_ice_vs_ssa(syn, real, out):
                    edgecolor="black", zorder=5, label=f"real literature (n={len(rr)})")
     ax.set_xscale("symlog")
     ax.set_xlabel("BET SSA (m2/g)"); ax.set_ylabel("initial coulombic efficiency (%)")
-    ax.set_title("ICE rises as surface area falls (less SEI loss)")
-    ax.legend(fontsize=9)
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    ax.set_title("ICE vs BET surface area")
+    ax.legend()
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
 # --------------------------------------------------------------------------- #
@@ -207,7 +211,7 @@ def model_and_shap(syn: pd.DataFrame, target: str, out: Path) -> pd.DataFrame:
     ax.barh(top.feature, top.importance, color=SYN_COLOR)
     ax.set_xlabel(method)
     ax.set_title(f"Drivers of {target}  (synthetic; 5-fold CV R2 = {r2:.2f})")
-    fig.tight_layout(); fig.savefig(out, dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(out); plt.close(fig)
     rank["cv_r2"] = round(r2, 3)
     return rank
 
