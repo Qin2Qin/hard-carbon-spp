@@ -1,12 +1,49 @@
 doi,publisher,status,path,pdf_url,note
 10.1039/D0EE01363C,RSC,already_have,data/raw/10_1039_D0EE01363C.pdf,,
 10.1039/D4SC00734D,RSC,already_have,data/raw/10_1039_D4SC00734D.pdf,,
-10.1021/acsaem.5c00491,American Chemical Society,manual_needed,,,American Chemical Society: open https://doi.org/10.1021/acsaem.5c00491 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_1021_acsaem_5c00491.pdf
-10.3390/ma19102132,Multidisciplinary Digital Publishing Institute,manual_needed,,,Multidisciplinary Digital Publishing Institute: open https://doi.org/10.3390/ma19102132 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_3390_ma19102132.pdf
-10.1021/acsnano.5c17936,American Chemical Society,manual_needed,,,American Chemical Society: open https://doi.org/10.1021/acsnano.5c17936 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_1021_acsnano_5c17936.pdf
-10.1021/acsnano.4c02046,American Chemical Society,manual_needed,,,American Chemical Society: open https://doi.org/10.1021/acsnano.4c02046 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_1021_acsnano_4c02046.pdf
-10.1021/acsomega.7b00259,American Chemical Society,manual_needed,,,American Chemical Society: open https://doi.org/10.1021/acsomega.7b00259 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_1021_acsomega_7b00259.pdf
+10.1021/acsaem.5c00491,American Chemical Society,manual_needed,,,no OA pdf; get via American Chemical Society on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.3390/ma19102132,Multidisciplinary Digital Publishing Institute,manual_needed,,,no OA pdf; get via Multidisciplinary Digital Publishing Institute on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1021/acsnano.5c17936,American Chemical Society,manual_needed,,,no OA pdf; get via American Chemical Society on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1021/acsnano.4c02046,American Chemical Society,manual_needed,,,no OA pdf; get via American Chemical Society on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1021/acsomega.7b00259,American Chemical Society,manual_needed,,,no OA pdf; get via American Chemical Society on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
 10.1021/jacs.1c06058,ACS,already_have,data/raw/10_1021_jacs_1c06058.pdf,,
-10.1002/celc.202500241,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/celc.202500241,Wiley: open https://doi.org/10.1002/celc.202500241 on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk) and save to data/raw/10_1002_celc_202500241.pdf
+10.1002/celc.202500241,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/celc.202500241,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
 10.20517/energymater.2024.63,unknown,already_have,data/raw/10_20517_energymater_2024_63.pdf,,
 10.20517/energymater.2025.08,unknown,already_have,data/raw/10_20517_energymater_2025_08.pdf,,
+10.1038/s41467-023-39637-5,Springer Nature,already_have,data/raw/10_1038_s41467-023-39637-5.pdf,,
+10.1002/cey2.196,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.196,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adma.202300002,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.202300002,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1039/c6cc06990h,RSC,already_have,data/raw/10_1039_c6cc06990h.pdf,,
+10.1007/s40820-020-00587-y,Springer,already_have,data/raw/10_1007_s40820-020-00587-y.pdf,,
+10.1002/aenm.202302171,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.202302171,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adma.202304091,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.202304091,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/anie.202406889,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/anie.202406889,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/cey2.120,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.120,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1038/s41467-024-47522-y,Springer Nature,already_have,data/raw/10_1038_s41467-024-47522-y.pdf,,
+10.1002/aenm.202303833,Centre National de la Recherche Scientifique,manual_needed,,https://univ-pau.hal.science/hal-04671213v1/document,no OA pdf; get via Centre National de la Recherche Scientifique on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/sus2.60,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/sus2.60,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1039/c7ra07231g,RSC,already_have,data/raw/10_1039_c7ra07231g.pdf,,
+10.1002/aenm.202304300,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.202304300,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/aenm.202401763,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.202401763,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/aenm.202400002,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.202400002,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adfm.202403144,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adfm.202403144,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1039/c6ta04273b,RSC,already_have,data/raw/10_1039_c6ta04273b.pdf,,
+10.1016/j.ensm.2021.07.021,Elsevier BV,manual_needed,,https://escholarship.org/uc/item/0s1697rr,no OA pdf; get via Elsevier BV on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adma.202412989,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.202412989,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1021/acsaem.0c01614,ACS,already_have,data/raw/10_1021_acsaem_0c01614.pdf,,
+10.1002/advs.202305414,Wiley,oa_downloaded,data/raw/10_1002_advs_202305414.pdf,https://pmc.ncbi.nlm.nih.gov/articles/PMC10754077/pdf/ADVS-10-2305414.pdf,
+10.1002/smll.202405632,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smll.202405632,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/cey2.191,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.191,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/cey2.584,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.584,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/cey2.503,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.503,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.3390/c2040024,Multidisciplinary Digital Publishing Institute,manual_needed,,https://www.mdpi.com/2311-5629/2/4/24/pdf?version=1480932232,no OA pdf; get via Multidisciplinary Digital Publishing Institute on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adma.202417886,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.202417886,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/aenm.202404604,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.202404604,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1038/srep35620,Springer Nature,already_have,data/raw/10_1038_srep35620.pdf,,
+10.1002/cey2.538,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cey2.538,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.3390/ma11081294,Multidisciplinary Digital Publishing Institute,manual_needed,,https://www.mdpi.com/1996-1944/11/8/1294/pdf?version=1532607207,no OA pdf; get via Multidisciplinary Digital Publishing Institute on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adfm.202423559,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adfm.202423559,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/ente.202000730,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ente.202000730,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/smtd.202400509,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smtd.202400509,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.1002/adfm.202501721,Wiley,manual_needed,,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adfm.202501721,no OA pdf; get via Wiley on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)
+10.3390/pr11030764,Multidisciplinary Digital Publishing Institute,manual_needed,,https://www.mdpi.com/2227-9717/11/3/764/pdf?version=1677924152,no OA pdf; get via Multidisciplinary Digital Publishing Institute on Imperial VPN/EZproxy (iclibezproxy.imperial.ac.uk)

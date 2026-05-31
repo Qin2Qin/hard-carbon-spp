@@ -77,25 +77,50 @@ def publisher_for(doi: str) -> str:
     return PUBLISHER_BY_PREFIX.get(prefix, "unknown")
 
 
+# Hosts that serve OA PDFs to scripts (preferred) vs those that bot-block them.
+FRIENDLY_HOST_HINTS = ("ncbi.nlm.nih.gov", "europepmc", "nature.com", "mdpi.com",
+                       "rsc.org", "frontiersin", "oae", "ssrn", "arxiv", "repository",
+                       "springeropen", "research-collection", "spiral.imperial")
+BLOCKED_HOST_HINTS = ("onlinelibrary.wiley.com", "pubs.acs.org", "sciencedirect.com",
+                      "link.springer.com/content")
+
+
+def _host_score(url: str) -> int:
+    u = (url or "").lower()
+    if any(h in u for h in FRIENDLY_HOST_HINTS):
+        return 2
+    if any(h in u for h in BLOCKED_HOST_HINTS):
+        return 0
+    return 1
+
+
 def resolve_oa(doi: str, email: str = DEFAULT_EMAIL) -> dict:
-    """Return {pdf_url, landing, oa_status, title, year, publisher} using OpenAlex
-    then Unpaywall as a fallback. Missing fields come back as None."""
+    """Return {pdf_url, landing, oa_status, title, year, publisher}.
+
+    Considers every OA location OpenAlex knows about and prefers a host that
+    actually serves PDFs to scripts (PubMed Central, repositories, Nature, RSC,
+    MDPI) over one that bot-blocks them (Wiley, ACS, Elsevier). Falls back to
+    Unpaywall. Missing fields come back as None."""
     out = {"pdf_url": None, "landing": None, "oa_status": None,
            "title": None, "year": None, "publisher": publisher_for(doi)}
 
-    # OpenAlex: richest metadata, also validates the DOI exists.
     try:
         d = _get(f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi)}"
                  f"?mailto={email}")
         out["title"] = d.get("title")
         out["year"] = d.get("publication_year")
         out["oa_status"] = (d.get("open_access") or {}).get("oa_status")
-        loc = d.get("best_oa_location") or d.get("primary_location") or {}
-        out["pdf_url"] = loc.get("pdf_url")
-        out["landing"] = loc.get("landing_page_url")
-        src = (loc.get("source") or {})
+        best = d.get("best_oa_location") or d.get("primary_location") or {}
+        out["landing"] = best.get("landing_page_url")
+        src = (best.get("source") or {})
         if src.get("host_organization_name"):
             out["publisher"] = src["host_organization_name"]
+        # Pick the friendliest-host pdf_url across all locations.
+        candidates = [l.get("pdf_url") for l in d.get("locations", []) if l.get("pdf_url")]
+        if best.get("pdf_url"):
+            candidates.append(best["pdf_url"])
+        if candidates:
+            out["pdf_url"] = sorted(set(candidates), key=_host_score, reverse=True)[0]
     except (urllib.error.URLError, json.JSONDecodeError, ValueError):
         pass
 
