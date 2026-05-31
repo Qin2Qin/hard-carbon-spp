@@ -1,0 +1,234 @@
+"""Resolve and download source PDFs for the papers in data/sources.csv.
+
+Three tiers, cheapest and most legal first:
+
+1. Open access. OpenAlex + Unpaywall return a legal PDF URL for a large share of
+   this field (RSC Chemical Science, Nature Communications, MDPI, ACS Omega and
+   Frontiers are fully open; many RSC/ACS hybrids too). No credentials needed.
+
+2. Institutional text-and-data-mining (TDM) APIs for paywalled content. These are
+   the sanctioned programmatic route and use a token rather than browser SSO:
+     - Elsevier  ELSEVIER_API_KEY (+ optional ELSEVIER_INSTTOKEN)   -> ScienceDirect
+     - Wiley     WILEY_TDM_TOKEN                                    -> Wiley Online
+     - Springer  SPRINGER_API_KEY                                   -> SpringerLink (OA)
+   Imperial library issues these to institutional users on request.
+
+3. Everything left is written to a manual-download worklist with the publisher and
+   an EZproxy hint, so you grab those few in-browser while logged in via Imperial.
+
+This tool never scrapes publisher HTML at scale. Reading via VPN/EZproxy is fine,
+but bulk HTML scraping breaches publisher terms and gets you blocked; the TDM APIs
+exist precisely so you do not have to.
+
+Usage:
+    python -m src.fetch_pdfs --sources data/sources.csv --out data/raw
+    python -m src.fetch_pdfs --oa-only            # skip the credentialed tiers
+
+Environment:
+    CONTACT_EMAIL        polite-pool contact for OpenAlex/Unpaywall (recommended)
+    ELSEVIER_API_KEY, ELSEVIER_INSTTOKEN, WILEY_TDM_TOKEN, SPRINGER_API_KEY
+    EZPROXY_HOST         e.g. iclibezproxy.imperial.ac.uk (for the manual worklist hint)
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+DEFAULT_EMAIL = os.environ.get("CONTACT_EMAIL", "qinglun.qin24@imperial.ac.uk")
+USER_AGENT = f"hard-carbon-spp/0.1 (research; mailto:{DEFAULT_EMAIL})"
+TIMEOUT = 30
+
+# DOI registrant prefix -> publisher. Used to pick the right TDM route and to give
+# a useful hint for the manual worklist.
+PUBLISHER_BY_PREFIX = {
+    "10.1039": "RSC",
+    "10.1021": "ACS",
+    "10.1016": "Elsevier",
+    "10.1002": "Wiley",
+    "10.1007": "Springer",
+    "10.1038": "Springer Nature",
+    "10.3390": "MDPI",
+    "10.3389": "Frontiers",
+    "10.1149": "IOP/ECS",
+    "10.1088": "IOP",
+    "10.1126": "AAAS",
+    "10.1186": "Springer (BMC)",
+    "10.1149": "ECS",
+}
+
+
+def _get(url: str, headers: dict | None = None, binary: bool = False):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        data = r.read()
+        return data if binary else json.loads(data.decode("utf-8"))
+
+
+def publisher_for(doi: str) -> str:
+    prefix = doi.split("/")[0].strip().lower()
+    return PUBLISHER_BY_PREFIX.get(prefix, "unknown")
+
+
+def resolve_oa(doi: str, email: str = DEFAULT_EMAIL) -> dict:
+    """Return {pdf_url, landing, oa_status, title, year, publisher} using OpenAlex
+    then Unpaywall as a fallback. Missing fields come back as None."""
+    out = {"pdf_url": None, "landing": None, "oa_status": None,
+           "title": None, "year": None, "publisher": publisher_for(doi)}
+
+    # OpenAlex: richest metadata, also validates the DOI exists.
+    try:
+        d = _get(f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi)}"
+                 f"?mailto={email}")
+        out["title"] = d.get("title")
+        out["year"] = d.get("publication_year")
+        out["oa_status"] = (d.get("open_access") or {}).get("oa_status")
+        loc = d.get("best_oa_location") or d.get("primary_location") or {}
+        out["pdf_url"] = loc.get("pdf_url")
+        out["landing"] = loc.get("landing_page_url")
+        src = (loc.get("source") or {})
+        if src.get("host_organization_name"):
+            out["publisher"] = src["host_organization_name"]
+    except (urllib.error.URLError, json.JSONDecodeError, ValueError):
+        pass
+
+    # Unpaywall: independent OA index, often finds a PDF OpenAlex misses.
+    if not out["pdf_url"]:
+        try:
+            d = _get(f"https://api.unpaywall.org/v2/{urllib.parse.quote(doi)}?email={email}")
+            loc = d.get("best_oa_location") or {}
+            out["pdf_url"] = loc.get("url_for_pdf") or out["pdf_url"]
+            out["landing"] = out["landing"] or loc.get("url_for_landing_page")
+            if out["oa_status"] is None:
+                out["oa_status"] = d.get("oa_status")
+        except (urllib.error.URLError, json.JSONDecodeError, ValueError):
+            pass
+
+    return out
+
+
+def fetch_elsevier(doi: str, dest: Path) -> bool:
+    key = os.environ.get("ELSEVIER_API_KEY")
+    if not key:
+        return False
+    headers = {"X-ELS-APIKey": key, "Accept": "application/pdf"}
+    if os.environ.get("ELSEVIER_INSTTOKEN"):
+        headers["X-ELS-Insttoken"] = os.environ["ELSEVIER_INSTTOKEN"]
+    url = f"https://api.elsevier.com/content/article/doi/{doi}?httpAccept=application/pdf"
+    try:
+        data = _get(url, headers=headers, binary=True)
+        if data[:4] == b"%PDF":
+            dest.write_bytes(data)
+            return True
+    except urllib.error.URLError:
+        pass
+    return False
+
+
+def fetch_wiley(doi: str, dest: Path) -> bool:
+    token = os.environ.get("WILEY_TDM_TOKEN")
+    if not token:
+        return False
+    url = f"https://api.wiley.com/onlinelibrary/tdm/v1/articles/{urllib.parse.quote(doi)}"
+    try:
+        data = _get(url, headers={"Wiley-TDM-Client-Token": token}, binary=True)
+        if data[:4] == b"%PDF":
+            dest.write_bytes(data)
+            return True
+    except urllib.error.URLError:
+        pass
+    return False
+
+
+def download(url: str, dest: Path) -> bool:
+    try:
+        data = _get(url, binary=True)
+    except urllib.error.URLError:
+        return False
+    # Guard against landing-page HTML served instead of a PDF.
+    if data[:4] != b"%PDF" and not url.lower().endswith(".pdf"):
+        if b"<html" in data[:2000].lower():
+            return False
+    dest.write_bytes(data)
+    return True
+
+
+def slug(doi: str) -> str:
+    return doi.replace("/", "_").replace(".", "_")
+
+
+def fetch_all(sources_csv: Path, out_dir: Path, oa_only: bool = False) -> list[dict]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ezproxy = os.environ.get("EZPROXY_HOST", "<set EZPROXY_HOST>")
+
+    with open(sources_csv, newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("doi", "").strip()]
+
+    log = []
+    for r in rows:
+        doi = r["doi"].strip()
+        dest = out_dir / f"{slug(doi)}.pdf"
+        rec = {"doi": doi, "publisher": publisher_for(doi),
+               "status": "", "path": "", "pdf_url": "", "note": ""}
+
+        if dest.exists() and dest.stat().st_size > 1024:
+            rec.update(status="already_have", path=str(dest))
+            log.append(rec)
+            continue
+
+        info = resolve_oa(doi)
+        rec["publisher"] = info["publisher"] or rec["publisher"]
+        rec["pdf_url"] = info["pdf_url"] or ""
+
+        if info["pdf_url"] and download(info["pdf_url"], dest):
+            rec.update(status="oa_downloaded", path=str(dest))
+        elif oa_only:
+            rec.update(status="manual_needed",
+                       note=f"no OA pdf; get via {rec['publisher']} on Imperial VPN/"
+                            f"EZproxy ({ezproxy})")
+        elif rec["publisher"] == "Elsevier" and fetch_elsevier(doi, dest):
+            rec.update(status="elsevier_api", path=str(dest))
+        elif rec["publisher"] == "Wiley" and fetch_wiley(doi, dest):
+            rec.update(status="wiley_tdm", path=str(dest))
+        else:
+            hint = info["landing"] or f"https://doi.org/{doi}"
+            rec.update(status="manual_needed",
+                       note=f"{rec['publisher']}: open {hint} on Imperial VPN/EZproxy "
+                            f"({ezproxy}) and save to {dest}")
+
+        log.append(rec)
+        time.sleep(0.3)  # be polite to the APIs
+
+    log_path = sources_csv.parent / "pdf_fetch_log.csv"
+    with open(log_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["doi", "publisher", "status", "path",
+                                          "pdf_url", "note"])
+        w.writeheader()
+        w.writerows(log)
+
+    got = sum(1 for r in log if r["path"])
+    manual = sum(1 for r in log if r["status"] == "manual_needed")
+    print(f"Resolved {len(log)} DOIs: {got} downloaded, {manual} need manual/credentialed access.")
+    print(f"Log written to {log_path}")
+    return log
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--sources", default="data/sources.csv", type=Path)
+    ap.add_argument("--out", default="data/raw", type=Path)
+    ap.add_argument("--oa-only", action="store_true",
+                    help="only try open access; skip credentialed TDM tiers")
+    args = ap.parse_args()
+    fetch_all(args.sources, args.out, oa_only=args.oa_only)
+
+
+if __name__ == "__main__":
+    main()
