@@ -89,9 +89,11 @@ reversible capacity = sloping capacity + plateau capacity
 - **Sloping capacity** falls with temperature as defects, edges and heteroatom sites
   anneal out: `C_slope(T) = slope0 · exp(-(T - 700)/τ)`.
 - **Plateau capacity** rises then falls: a sigmoid for pore formation times a sigmoid
-  for graphitisation closing those pores back up, peaking near 1500 °C.
-- **Structure** tracks temperature. d002 relaxes toward graphite (0.3354 nm) and BET
-  surface area collapses, both as exponential decays.
+  for graphitisation closing those pores back up, peaking near 1425 °C. The reversible
+  sum peaks a little lower, near 1370 °C, because the sloping term is still falling.
+- **Structure** tracks temperature. d002 contracts toward the non-graphitising limit
+  near 0.36 nm (hard carbon never reaches graphite's 0.3354 nm; Franklin 1951), and BET
+  surface area collapses toward a residual floor, both as exponential decays.
 - **ICE** is a balance, `ICE = C_rev / (C_rev + Q_irr)`, where the first-cycle loss
   `Q_irr` grows with surface area (SEI) and residual oxygen.
 
@@ -254,7 +256,7 @@ and at the current dataset size the real data agrees on all five.
 
 | check | kind | synthetic | real |
 |---|---|---|---|
-| d002 falls with temperature | sign | r = −0.95 | r = −0.30 (n=98) ✓ |
+| d002 falls with temperature | sign | r = −0.94 | r = −0.30 (n=98) ✓ |
 | surface area falls with temperature | sign | r = −0.45 | r = −0.41 (n=83) ✓ |
 | ICE falls with surface area | sign | r = −0.62 | r = −0.60 (n=58) ✓ |
 | reversible capacity peaks mid-T | peak | ~1375 °C | ~1525 °C ✓ |
@@ -342,3 +344,11 @@ hard-carbon-spp/
   [10.1039/C6TA04273B](https://doi.org/10.1039/C6TA04273B)
 
 Full list with DOIs in `data/sources.csv`.
+
+---
+
+## License
+
+Code and pipeline are MIT licensed (`LICENSE`). The extracted numbers are facts that
+belong to the original papers; every row carries the DOI and the source table or figure
+it came from, so the provenance travels with the data.

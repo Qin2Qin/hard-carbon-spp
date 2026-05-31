@@ -75,7 +75,7 @@ def generate(n: int = 120, seed: int = 7) -> list[dict]:
         T = float(np.round(rng.uniform(950, 1950) / 50) * 50)  # pyrolysis temp, 50 C grid
 
         # --- evaluate the model, then add measurement noise ---
-        d002 = _clamp(th.d002_nm(T, p) + rng.normal(0, 0.003), 0.345, 0.412)
+        d002 = _clamp(th.d002_nm(T, p) + rng.normal(0, 0.002), 0.350, 0.415)
         ssa = _clamp(th.bet_ssa(T, p) * rng.lognormal(0, 0.18), 3, 1800)
         id_ig = _clamp(1.15 - (T - 1000) * (0.22 / 900) + rng.normal(0, 0.05), 0.6, 1.4)
 
