@@ -117,6 +117,12 @@ python -m src.extract                      # PDF -> schema-valid rows in extract
 For paywalled PDFs, set `WILEY_TDM_TOKEN` / `ELSEVIER_API_KEY` (Imperial library
 issues these) in `.env` and drop `--oa-only`.
 
+Browse the dataset interactively:
+
+```bash
+streamlit run app.py    # filter by precursor/temperature, target-capacity lookup
+```
+
 ---
 
 ## Findings
