@@ -846,3 +846,6 @@ doi,title,year,precursor,precursor_class,publisher,group,role,open_access,notes
 10.1149/ma2019-02/6/534,Starch Derived Hard Carbon Anodes for Sodium Ion Battery,2019,sugar,sugar,,,primary,closed,OpenAlex; 0 cites
 10.1016/j.jcis.2026.140780,Steric-hindrance engineering-induced formation of closed pores enhances sodium storage capacity in starch-derived hard carbon,2026,sugar,sugar,,,primary,closed,OpenAlex; 0 cites
 10.1149/ma2020-022378mtgabs,Sagoe Starch Derived Hard Carbons As Anodes for Sodium Ion Battery,2020,sugar,sugar,,,primary,closed,OpenAlex; 0 cites
+10.1098/rsta.2020.0340,A life cycle assessment of hard carbon anodes for sodium-ion batteries,2020,review,review,Royal Society,Titirici-adjacent,review,closed,LCA of HC anodes
+10.1093/nsr/nwaf566,Achieving over 200 Wh/kg sodium-ion pouch cell by quantitative engineering of hard carbon pores,2025,hard carbon,non-biomass,Oxford/NSR,Yu (USTC),primary,closed,202 Wh/kg pouch; rosin closed-pore engineering (benchmark; not Titirici)
+10.48550/arxiv.2510.12833,Data-Augmented Machine Learning for Predicting Biomass-Derived Hard Carbon Anode Performance,2025,review,review,arXiv,,review,pdf,ML on biomass HC performance

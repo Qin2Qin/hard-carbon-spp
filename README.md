@@ -11,6 +11,9 @@ variable biomass into a consistent, high-performance anode. That is a
 structure-process-property mapping problem. Here it is treated as a data problem:
 build a clean, traceable dataset and see what it says.
 
+Background on the group, the role, and the related literature is in
+[docs/context.md](docs/context.md).
+
 **Jump to:** [Background](#background) · [Dataset](#the-dataset) ·
 [Model](#the-model-behind-the-synthetic-data) · [Pipeline](#how-the-pipeline-works) ·
 [Schema](#schema-and-validation) · [Run it](#running-it) ·
