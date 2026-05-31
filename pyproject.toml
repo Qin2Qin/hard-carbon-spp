@@ -1,0 +1,16 @@
+[project]
+name = "hard-carbon-spp"
+version = "0.1.0"
+description = "Structure-process-property informatics for biomass-derived sodium-ion hard carbon anodes"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Qinglun Qin" }]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large raw sources (PDFs / extracted text) - tracked list is sources.csv, not the PDFs
+data/raw/*.pdf
+data/raw/*.txt
+!data/raw/.gitkeep
+
+# Secrets
+.env
+*.key
+
+# OS / editor
+.DS_Store
+excalidraw.log
+
+# Notebook output churn (keep the committed analysis.ipynb, ignore checkpoints)
+notebooks/.ipynb_checkpoints/
