@@ -1,6 +1,6 @@
 check,kind,expected,synthetic,pass,real
-d002 falls with temperature,sign,-,r=-0.95,True,r=0.83 (n=5)
-surface area falls with temperature,sign,-,r=-0.45,True,r=-0.75 (n=6)
-ICE falls with surface area,sign,-,r=-0.62,True,r=-1.00 (n=3)
-reversible capacity peaks mid-T,peak,1150-1650 C,peak ~1375 C,True,peak ~1225 C
-plateau capacity peaks mid/high-T,peak,1250-1800 C,peak ~1375 C,True,too few rows
+d002 falls with temperature,sign,-,r=-0.95,True,r=-0.30 (n=98)
+surface area falls with temperature,sign,-,r=-0.45,True,r=-0.41 (n=83)
+ICE falls with surface area,sign,-,r=-0.62,True,r=-0.60 (n=58)
+reversible capacity peaks mid-T,peak,1150-1650 C,peak ~1375 C,True,peak ~1525 C
+plateau capacity peaks mid/high-T,peak,1250-1800 C,peak ~1375 C,True,peak ~1525 C

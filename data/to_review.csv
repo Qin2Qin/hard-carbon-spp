@@ -21,3 +21,235 @@ index,doi,schema_ok,schema_error,n_flags,flags,duplicate_of,needs_review
 24,10.20517/energymater.2024.63,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
 25,10.20517/energymater.2024.63,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
 26,10.1002/cey2.196,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
+27,10.1002/aenm.202300776,False,1 validation error for HardCarbonRecord,0,,,False
+28,10.1002/aenm.202300776,False,1 validation error for HardCarbonRecord,0,,,False
+29,10.1002/aenm.202300776,False,1 validation error for HardCarbonRecord,0,,,False
+30,10.1002/cey2.220,True,,0,,,True
+31,10.1002/cey2.220,True,,0,,30,True
+32,10.1002/cey2.220,True,,0,,30,True
+33,10.1002/cey2.220,True,,0,,30,True
+34,10.1002/cey2.220,True,,0,,30,True
+35,10.1002/cey2.220,True,,0,,30,True
+36,10.1002/eem2.70200,True,,0,,,True
+37,10.1002/eem2.70200,True,,2,"[medium] id_ig: 1.63 outside expected range [0.6, 1.6] | [medium] ice_pct: 29 outside expected range [30.0, 95.0]",,True
+38,10.1002/eem2.70200,True,,2,"[medium] id_ig: 1.79 outside expected range [0.6, 1.6] | [medium] bet_ssa_m2g: 794.8 outside expected range [0.0, 600.0]",,True
+39,10.1002/eem2.70200,True,,1,"[medium] id_ig: 1.97 outside expected range [0.6, 1.6]",,True
+40,10.1002/eem2.70200,True,,1,"[medium] id_ig: 1.76 outside expected range [0.6, 1.6]",,True
+41,10.1002/eem2.70200,True,,0,,39,True
+42,10.1021/jacs.1c06058,True,,0,,,True
+43,10.1021/jacs.1c06058,True,,0,,,True
+44,10.1021/jacs.1c06058,False,1 validation error for HardCarbonRecord,0,,,False
+45,10.1021/jacs.1c06058,False,1 validation error for HardCarbonRecord,0,,,False
+46,10.1039/d5nr01053e,True,,0,,,True
+47,10.1039/d5nr01053e,True,,0,,46,True
+48,10.1039/d5nr01053e,False,1 validation error for HardCarbonRecord,0,,,False
+49,10.15376/biores.20.1.235-247,True,,0,,,True
+50,10.15376/biores.20.1.235-247,True,,0,,,True
+51,10.15376/biores.20.1.235-247,True,,0,,,True
+52,10.15376/biores.20.1.235-247,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,50,True
+53,10.1002/adma.202304091,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+54,10.1002/adma.202304091,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+55,10.1002/adma.202304091,True,,0,,,True
+56,10.1002/adma.202304091,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+57,10.1002/adma.202304091,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+58,10.1002/adma.202304091,True,,0,,,True
+59,10.1002/adma.202304091,True,,1,[medium] extraction_confidence: 0.65 below review threshold 0.7,,True
+60,10.1002/cey2.518,False,2 validation errors for HardCarbonRecord,0,,,False
+61,10.1002/cey2.518,False,2 validation errors for HardCarbonRecord,0,,,False
+62,10.1002/cey2.518,False,2 validation errors for HardCarbonRecord,0,,,False
+63,10.1002/eem2.70276,True,,0,,,True
+64,10.1002/eem2.70276,True,,0,,,True
+65,10.1002/eem2.70276,True,,1,[medium] extraction_confidence: 0.65 below review threshold 0.7,,True
+66,10.1002/eem2.70276,True,,0,,,True
+67,10.1002/eem2.70276,True,,0,,,True
+68,10.1038/s41467-024-45460-3,True,,0,,,True
+69,10.1038/s41467-024-45460-3,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,68,True
+70,10.1038/s41467-024-45460-3,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,68,True
+71,10.1038/s41467-024-45460-3,True,,0,,,True
+72,10.1038/s41467-024-45460-3,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,71,True
+73,10.1038/s41467-024-45460-3,True,,0,,71,True
+74,10.1039/d5ra00896d,True,,0,,,True
+75,10.1039/d5ra00896d,True,,0,,,True
+76,10.1039/d5ra00896d,True,,0,,,True
+77,10.1039/d5ra00896d,True,,0,,,True
+78,10.1039/d5ra00896d,True,,0,,,True
+79,10.1039/d5ra00896d,True,,0,,,True
+80,10.3389/fbael.2023.1330448,True,,0,,,True
+81,10.3389/fbael.2023.1330448,True,,0,,,True
+82,10.1002/admi.202101267,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+83,10.1002/admi.202101267,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+84,10.1002/admi.202101267,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+85,10.1002/admi.202101267,True,,1,[medium] extraction_confidence: 0.45 below review threshold 0.7,84,True
+86,10.1002/admi.202101267,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,84,True
+87,10.1002/batt.202300552,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+88,10.1002/batt.202300552,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+89,10.1002/batt.202300552,True,,0,,,True
+90,10.1002/batt.202300552,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,,True
+91,10.1002/eem2.70302,True,,0,,,True
+92,10.1002/eem2.70302,True,,0,,,True
+93,10.1002/eem2.70302,True,,0,,,True
+94,10.1002/eem2.70302,True,,0,,,True
+95,10.1002/eem2.70302,True,,0,,,True
+96,10.1002/eem2.70302,True,,0,,,True
+97,10.1002/eem2.70302,True,,0,,,True
+98,10.1039/d5sc04575d,True,,0,,,True
+99,10.1039/d5sc04575d,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,,True
+100,10.1039/d5sc04575d,True,,0,,98,True
+101,10.1039/d5sc04575d,True,,1,[medium] extraction_confidence: 0.5 below review threshold 0.7,99,True
+102,10.1039/d5sc04575d,True,,0,,,True
+103,10.1002/adsu.202500027,True,,0,,,True
+104,10.1002/adsu.202500027,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+105,10.1002/batt.202400428,True,,0,,,True
+106,10.1002/batt.202400428,True,,0,,,True
+107,10.1002/batt.202400428,True,,0,,,True
+108,10.1002/cey2.70047,True,,0,,,True
+109,10.1002/cey2.70047,True,,0,,108,True
+110,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,108,True
+111,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.58 below review threshold 0.7,108,True
+112,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.58 below review threshold 0.7,108,True
+113,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,108,True
+114,10.1002/cey2.70047,True,,0,,,True
+115,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.65 below review threshold 0.7,114,True
+116,10.1002/cey2.70047,True,,0,,,True
+117,10.1002/cey2.70047,True,,1,[medium] extraction_confidence: 0.65 below review threshold 0.7,116,True
+118,10.1002/elt2.70061,True,,0,,,True
+119,10.1002/elt2.70061,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+120,10.1002/elt2.70061,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.68 below review threshold 0.7,,True
+121,10.1002/elt2.70061,True,,1,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing),,True
+122,10.1039/c6cc06990h,False,2 validation errors for HardCarbonRecord,0,,,False
+123,10.1039/d5se00645g,True,,0,,,True
+124,10.1039/d5se00645g,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,123,True
+125,10.1039/d5se00645g,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,123,True
+126,10.1002/batt.202500295,True,,0,,,True
+127,10.1002/batt.202500295,True,,0,,,True
+128,10.1002/batt.202500295,True,,0,,,True
+129,10.1002/batt.202500295,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+130,10.1002/cey2.70206,True,,0,,,True
+131,10.1002/cey2.70206,True,,0,,,True
+132,10.1002/cey2.70206,True,,1,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing),,True
+133,10.1002/cey2.70206,True,,1,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing),,True
+134,10.1039/d0ra03212c,True,,0,,,True
+135,10.1039/d0ra03212c,True,,0,,,True
+136,10.1039/d0ra03212c,True,,0,,,True
+137,10.1039/d0ra03212c,True,,0,,,True
+138,10.1039/d0ra03212c,True,,0,,,True
+139,10.1039/d0ra03212c,True,,0,,134,True
+140,10.1039/d0ra03212c,True,,0,,,True
+141,10.1039/d0ra03212c,True,,0,,135,True
+142,10.1039/d0ra03212c,True,,0,,136,True
+143,10.1039/d0ra03212c,True,,0,,137,True
+144,10.1039/d0ra03212c,True,,0,,138,True
+145,10.1039/d0ra03212c,True,,0,,134,True
+146,10.1039/d0ra03212c,True,,0,,135,True
+147,10.1039/d0ra03212c,True,,0,,136,True
+148,10.1039/d0ra03212c,True,,0,,137,True
+149,10.1039/d0ra03212c,True,,0,,138,True
+150,10.1039/d0ra03212c,True,,0,,134,True
+151,10.1039/d0ra03212c,True,,0,,135,True
+152,10.1039/d0ra03212c,True,,0,,136,True
+153,10.1039/d0ra03212c,True,,0,,137,True
+154,10.1039/d0ra03212c,True,,0,,138,True
+155,10.1039/d0ra03212c,True,,0,,134,True
+156,10.1039/d0ra03212c,True,,0,,135,True
+157,10.1039/d0ra03212c,True,,0,,138,True
+158,10.1039/d0ra03212c,True,,0,,134,True
+159,10.48550/arxiv.2510.12833,True,,1,"[medium] id_ig: 1.795 outside expected range [0.6, 1.6]",,True
+160,10.48550/arxiv.2510.12833,True,,1,"[medium] id_ig: 1.81 outside expected range [0.6, 1.6]",159,True
+161,10.48550/arxiv.2510.12833,True,,1,"[medium] id_ig: 2.206 outside expected range [0.6, 1.6]",,True
+162,10.48550/arxiv.2510.12833,True,,1,"[medium] id_ig: 1.846 outside expected range [0.6, 1.6]",159,True
+163,10.1002/advs.202510328,True,,1,"[medium] id_ig: 1.95 outside expected range [0.6, 1.6]",,True
+164,10.1002/advs.202510328,True,,1,"[medium] id_ig: 1.79 outside expected range [0.6, 1.6]",,True
+165,10.1002/advs.202510328,True,,1,"[medium] id_ig: 1.77 outside expected range [0.6, 1.6]",,True
+166,10.1002/bte2.20220054,True,,0,,,True
+167,10.1002/bte2.20220054,True,,0,,,True
+168,10.1002/bte2.20220054,True,,1,"[medium] id_ig: 2.1 outside expected range [0.6, 1.6]",,True
+169,10.1002/bte2.20220054,True,,1,"[medium] id_ig: 2.06 outside expected range [0.6, 1.6]",,True
+170,10.1002/bte2.20220054,True,,1,"[medium] id_ig: 2.11 outside expected range [0.6, 1.6]",,True
+171,10.1002/bte2.20220054,True,,1,"[medium] id_ig: 2.05 outside expected range [0.6, 1.6]",,True
+172,10.1002/bte2.20220054,True,,1,"[medium] id_ig: 1.85 outside expected range [0.6, 1.6]",,True
+173,10.1002/bte2.20220054,True,,2,"[medium] id_ig: 2.63 outside expected range [0.6, 1.6] | [medium] extraction_confidence: 0.6 below review threshold 0.7",,True
+174,10.1002/cey2.713,True,,1,"[medium] d002_nm: 0.44 outside expected range [0.34, 0.42]",,True
+175,10.1002/cey2.713,True,,0,,,True
+176,10.1002/cey2.713,True,,0,,,True
+177,10.1002/cey2.713,True,,0,,,True
+178,10.1007/s10800-021-01609-2,True,,0,,,True
+179,10.1007/s10800-021-01609-2,True,,0,,,True
+180,10.1007/s10800-021-01609-2,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+181,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+182,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+183,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+184,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+185,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+186,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+187,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+188,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+189,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+190,10.1039/d2ya00004k,False,2 validation errors for HardCarbonRecord,0,,,False
+191,10.1039/d5ta01104c,True,,0,,,True
+192,10.1039/d5ta01104c,True,,0,,,True
+193,10.1039/d5ta01104c,True,,0,,,True
+194,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+195,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+196,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+197,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+198,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+199,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+200,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+201,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+202,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+203,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+204,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.45 below review threshold 0.7,,True
+205,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.4 below review threshold 0.7,,True
+206,10.55713/jmmm.v36i1.2555,True,,2,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing) | [medium] extraction_confidence: 0.45 below review threshold 0.7,,True
+207,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.45 below review threshold 0.7,,True
+208,10.55713/jmmm.v36i1.2555,True,,1,[medium] extraction_confidence: 0.45 below review threshold 0.7,,True
+209,10.1002/advs.202512483,True,,1,"[medium] id_ig: 1.74 outside expected range [0.6, 1.6]",,True
+210,10.1002/advs.202512483,True,,0,,,True
+211,10.1002/advs.202512483,True,,1,"[medium] id_ig: 1.69 outside expected range [0.6, 1.6]",,True
+212,10.1002/advs.202512483,True,,1,"[medium] id_ig: 1.79 outside expected range [0.6, 1.6]",,True
+213,10.1002/advs.202512483,True,,1,"[medium] id_ig: 1.99 outside expected range [0.6, 1.6]",,True
+214,10.1002/advs.202512483,True,,0,,,True
+215,10.1002/advs.202512483,True,,0,,,True
+216,10.1002/celc.202201117,True,,0,,,True
+217,10.1002/celc.202201117,True,,0,,,True
+218,10.1002/celc.202201117,True,,1,"[medium] current_density_mAg: 1500 outside expected range [5.0, 1000.0]",,True
+219,10.1002/cnl2.70112,True,,0,,,True
+220,10.1002/cnl2.70112,True,,0,,,True
+221,10.1002/cnl2.70112,True,,0,,,True
+222,10.1002/cnl2.70112,True,,0,,,True
+223,10.1002/advs.202513835,True,,0,,,True
+224,10.1002/advs.202513835,True,,1,"[medium] id_ig: 1.87 outside expected range [0.6, 1.6]",,True
+225,10.1002/advs.202513835,True,,1,"[medium] id_ig: 2.76 outside expected range [0.6, 1.6]",,True
+226,10.1002/advs.202513835,True,,1,"[medium] id_ig: 2.54 outside expected range [0.6, 1.6]",,True
+227,10.1002/celc.202500195,True,,1,"[medium] ice_pct: 24 outside expected range [30.0, 95.0]",,True
+228,10.1002/celc.202500195,False,2 validation errors for HardCarbonRecord,0,,,False
+229,10.1016/j.jcis.2024.09.191,False,1 validation error for HardCarbonRecord,0,,,False
+230,10.1039/d4sc01395f,True,,0,,,True
+231,10.1039/d4sc01395f,True,,0,,,True
+232,10.1039/d4sc01395f,True,,0,,,True
+233,10.1039/d4sc01395f,True,,0,,,True
+234,10.1039/d4sc01395f,True,,0,,,True
+235,10.56028/aetr.10.1.159.2024,True,,1,[high] current_density_mAg: capacity reported without testing conditions (current_density_mAg missing),,True
+236,10.1002/advs.202515146,True,,1,"[medium] id_ig: 1.95 outside expected range [0.6, 1.6]",,True
+237,10.1002/advs.202515146,True,,1,[medium] extraction_confidence: 0.55 below review threshold 0.7,,True
+238,10.1002/advs.202515146,True,,0,,,True
+239,10.1002/advs.202515146,True,,0,,,True
+240,10.1002/advs.202515146,True,,0,,,True
+241,10.1002/advs.202515146,True,,0,,,True
+242,10.1002/cey2.111,True,,0,,,True
+243,10.1021/acs.energyfuels.3c01040,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+244,10.1021/acs.energyfuels.3c01040,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,243,True
+245,10.1021/acs.energyfuels.3c01040,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,243,True
+246,10.1021/acs.energyfuels.3c01040,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+247,10.1021/acs.energyfuels.3c01040,True,,1,[medium] extraction_confidence: 0.6 below review threshold 0.7,246,True
+248,10.1021/acs.energyfuels.3c01040,True,,0,,246,True
+249,10.1039/d4sc04584j,True,,0,,,True
+250,10.1039/d4sc04584j,False,1 validation error for HardCarbonRecord,0,,,False
+251,10.1039/d4sc04584j,False,1 validation error for HardCarbonRecord,0,,,False
+252,10.1039/d4sc04584j,False,1 validation error for HardCarbonRecord,0,,,False
+253,10.1039/d4sc04584j,False,1 validation error for HardCarbonRecord,0,,,False
+254,10.1021/acsaem.0c01614,True,,0,,,True
+255,10.1021/acsaem.0c01614,True,,0,,,True
+256,10.1021/acsaem.0c01614,True,,0,,,True
+257,10.1021/acsaem.0c01614,True,,1,"[medium] id_ig: 1.82 outside expected range [0.6, 1.6]",,True
+258,10.1021/acsaem.0c01614,True,,1,"[medium] id_ig: 2.02 outside expected range [0.6, 1.6]",,True
