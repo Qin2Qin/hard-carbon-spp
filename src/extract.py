@@ -215,7 +215,8 @@ def slug(doi: str) -> str:
 
 def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
         model: str = DEFAULT_MODEL, provider: str = DEFAULT_PROVIDER,
-        limit: int | None = None, dry_run: bool = False, workers: int = 6):
+        limit: int | None = None, dry_run: bool = False, workers: int = 6,
+        skip_dois: set | None = None):
     sources = load_sources(sources_csv)
     by_slug = {slug(r["doi"]): r for r in sources}
 
@@ -236,6 +237,10 @@ def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
         elif doi:
             jobs.append((p, {"doi": doi, "title": "", "year": 0}))
 
+    if skip_dois:
+        before = len(jobs)
+        jobs = [(p, r) for p, r in jobs if r.get("doi", "").lower() not in skip_dois]
+        print(f"skipping {before - len(jobs)} already-covered papers (curated/native)")
     if limit:
         jobs = jobs[:limit]
 
@@ -318,9 +323,20 @@ def main():
                     help="concurrent papers (OpenRouter handles parallel calls)")
     ap.add_argument("--dry-run", action="store_true",
                     help="show which PDFs match which sources; make no API calls")
+    ap.add_argument("--skip-covered", action="store_true",
+                    help="skip papers already in curated_seed.jsonl / native_extracted.jsonl")
     args = ap.parse_args()
+    skip = None
+    if args.skip_covered:
+        skip = set()
+        for f in ("data/curated_seed.jsonl", "data/native_extracted.jsonl"):
+            p = Path(f)
+            if p.exists():
+                for line in p.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        skip.add(json.loads(line)["doi"].lower())
     run(args.pdf_dir, args.sources, args.out, args.model, args.provider,
-        args.limit, args.dry_run, args.workers)
+        args.limit, args.dry_run, args.workers, skip_dois=skip)
 
 
 if __name__ == "__main__":
