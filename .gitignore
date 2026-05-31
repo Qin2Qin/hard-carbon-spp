@@ -22,3 +22,4 @@ excalidraw.log
 
 # Notebook output churn (keep the committed analysis.ipynb, ignore checkpoints)
 notebooks/.ipynb_checkpoints/
+.gstack/

@@ -221,6 +221,8 @@ def fetch_all(sources_csv: Path, out_dir: Path, oa_only: bool = False) -> list[d
 
 
 def main():
+    from .config import load_dotenv
+    load_dotenv()  # pull ELSEVIER_API_KEY / WILEY_TDM_TOKEN etc. from a local .env
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sources", default="data/sources.csv", type=Path)
     ap.add_argument("--out", default="data/raw", type=Path)
