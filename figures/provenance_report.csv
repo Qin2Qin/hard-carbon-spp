@@ -1,0 +1,184 @@
+doi,precursor,pyrolysis_temp_C,reversible_capacity_mAhg,ice_pct,quote_found,verified
+10.1039/D0EE01363C,glucose (hydrothermal carbonisation),1000.0,96.0,39.0,found,True
+10.1039/D0EE01363C,glucose (hydrothermal carbonisation),1300.0,,,number_only,True
+10.1039/D0EE01363C,glucose (hydrothermal carbonisation),1500.0,293.0,,number_only,True
+10.1039/D0EE01363C,glucose (hydrothermal carbonisation),1700.0,,,number_only,True
+10.1039/D0EE01363C,glucose (hydrothermal carbonisation),1900.0,,,number_only,True
+10.1039/c7ra07231g,pinecone,1400.0,370.0,85.4,number_only,False
+10.1002/sus2.60,"waste rosewood (chemically treated, ChT-1100)",1100.0,326.0,,found,False
+10.1002/sus2.60,"waste rosewood (untreated, UnT-1100)",1100.0,,,number_only,False
+10.1038/s41467-023-39637-5,"waste wood (high-cellulose, H-1500)",1500.0,430.0,,found,False
+10.20517/energymater.2025.08,"lignin (larch wood, DES-separated, LF-1300C)",1300.0,,74.0,found,False
+10.20517/energymater.2025.08,"cellulose (larch wood, DES-separated, CF-1300C)",1300.0,,71.0,number_only,False
+10.1002/celc.202500241,cyclodextrin (alpha/beta/gamma),,289.0,,found,False
+10.1002/cey2.538,industrial lignin (H-1400BW),1400.0,359.0,,found,False
+10.1002/cey2.503,fluorine-doped hard carbon (optimized),,434.53,,found,False
+10.1038/srep35620,filter paper (cellulose),,286.0,80.0,found,False
+10.1002/ente.202000730,"biomass (unspecified, HC-900)",900.0,,,found,False
+10.1002/ente.202000730,"biomass (unspecified, HC-1000)",1000.0,,,found,False
+10.1002/cey2.191,"glucose (vanadium-modified, HC/VC-1300)",1300.0,420.0,,found,False
+10.1002/cey2.584,"semicoke (coal, oxidation-crosslinked)",,307.0,81.0,found,False
+10.1039/c6ta04273b,sucrose (HC-700),700.0,193.0,,found,False
+10.1039/c6ta04273b,sucrose (HC-1600),1600.0,302.0,,found,False
+10.1039/c6ta04273b,sucrose (HC-2000),2000.0,139.0,,found,False
+10.1007/s40820-020-00587-y,carbon via molten diffusion-carbonization (LCGC),,346.0,80.6,found,False
+10.1038/s41467-024-47522-y,hard carbon (electrolyte-optimised),,311.0,98.21,found,False
+10.20517/energymater.2024.63,"phenolic resin (PF-HCS, cited in review)",1250.0,311.0,,found,False
+10.20517/energymater.2024.63,"polymer (MW-HC, microwave pyrolysis, cited in review)",900.0,344.0,,found,False
+10.1002/cey2.196,hard carbon (cited in review),1500.0,386.0,,found,False
+10.1002/cey2.220,sucrose,,306.4,64.7,number_only,False
+10.1002/eem2.70200,napkin (virgin wood pulp),700.0,130.0,34.0,number_only,False
+10.1002/eem2.70200,napkin (virgin wood pulp),900.0,126.0,29.0,number_only,False
+10.1002/eem2.70200,napkin (virgin wood pulp),1100.0,147.0,35.0,number_only,False
+10.1002/eem2.70200,napkin (virgin wood pulp),1300.0,395.0,71.0,found,False
+10.1002/eem2.70200,napkin (virgin wood pulp),1400.0,349.0,74.0,number_only,False
+10.1021/jacs.1c06058,glucose,1100.0,216.0,,number_only,False
+10.1021/jacs.1c06058,glucose,1500.0,203.0,,found,False
+10.1039/d5nr01053e,glucose,1500.0,,,found,False
+10.15376/biores.20.1.235-247,poplar wood (waste lateral branches),1200.0,284.0,,found,False
+10.15376/biores.20.1.235-247,poplar wood (waste lateral branches),1400.0,333.0,,found,False
+10.15376/biores.20.1.235-247,poplar wood (waste lateral branches),1600.0,300.0,,number_only,False
+10.1002/adma.202304091,D-glucose (HTC),1000.0,,,found,False
+10.1002/adma.202304091,D-glucose (HTC),1300.0,,,found,False
+10.1002/adma.202304091,D-glucose (HTC),1500.0,340.0,86.9,found,False
+10.1002/adma.202304091,D-glucose (HTC),1700.0,,,found,False
+10.1002/adma.202304091,D-glucose (HTC),1900.0,,,found,False
+10.1002/adma.202304091,D-glucose (HTC),1500.0,329.0,,found,False
+10.1002/adma.202304091,D-glucose (HTC),1500.0,,,found,False
+10.1002/eem2.70276,loofah (carbonized 1200 °C),1200.0,,,found,False
+10.1002/eem2.70276,loofah + aniline (PANI) N-doping,1200.0,,,found,False
+10.1002/eem2.70276,loofah + S powder sulfidation (800 °C),1200.0,,,found,False
+10.1002/eem2.70276,"loofah, N/S co-doped (PANI + S sulfidation 800 °C)",1200.0,325.3,76.5,found,False
+10.1002/eem2.70276,"loofah, N/S co-doped (PANI + S sulfidation 800 °C)",1200.0,211.2,,found,False
+10.1038/s41467-024-45460-3,"biowaste (unspecified, from Deregallera)",700.0,137.0,,found,False
+10.1038/s41467-024-45460-3,"biowaste (unspecified, from Deregallera)",1000.0,229.0,,found,False
+10.1039/d5ra00896d,starch composite (starch:phenolic resin 7:3),1300.0,,86.98,found,False
+10.1039/d5ra00896d,starch composite (starch:phenolic resin:maleic anhydride 7:3:1),1300.0,,87.1,found,False
+10.1039/d5ra00896d,starch composite (starch:phenolic resin:maleic anhydride 7:3:2),1300.0,,85.89,found,False
+10.1039/d5ra00896d,starch composite (starch:phenolic resin:maleic anhydride 7:3:3),1300.0,,88.68,found,False
+10.1039/d5ra00896d,starch composite (phenolic resin:maleic anhydride 5:1 (no starch)),1300.0,,84.46,found,False
+10.1039/d5ra00896d,starch composite (starch:maleic anhydride 5:1 (no phenolic resin)),1300.0,,90.4,found,False
+10.3389/fbael.2023.1330448,microfibrillated cellulose from waste cotton,1000.0,,73.0,found,False
+10.3389/fbael.2023.1330448,waste cotton snippets (cellulose),1000.0,,72.0,number_only,False
+10.1002/admi.202101267,"phloroglucinol + glyoxylic acid resin, soft-templated with Pluronic F127 (ST1000, pyrolysed 1000 C)",1000.0,,,found,False
+10.1002/admi.202101267,"phloroglucinol + glyoxylic acid resin, soft-templated with Pluronic F127 (ST1300, pyrolysed 1300 C)",1300.0,,,number_only,False
+10.1002/admi.202101267,"phloroglucinol + glyoxylic acid resin, soft-templated with Pluronic F127 (ST1500, pyrolysed 1500 C)",1500.0,,65.0,found,False
+10.1002/batt.202300552,"glucose (hydrothermally treated, carbonised 1400 C)",1400.0,,,found,False
+10.1002/batt.202300552,"glucose + 5 wt% zinc gluconate (ZnO self-template), carbonised 1400 C",1400.0,,,found,False
+10.1002/batt.202300552,"glucose + 10 wt% zinc gluconate (ZnO self-template), carbonised 1400 C",1400.0,334.0,84.0,found,False
+10.1002/batt.202300552,"glucose + 20 wt% zinc gluconate (ZnO self-template), carbonised 1400 C",1400.0,,,found,False
+10.1002/eem2.70302,"mangrove wood (HCl-washed), pyrolysed 800 C",800.0,147.0,37.0,found,False
+10.1002/eem2.70302,"mangrove wood (HCl-washed), pyrolysed 1000 C",1000.0,235.1,66.0,found,False
+10.1002/eem2.70302,"mangrove wood (HCl-washed), pyrolysed 1200 C (= PC-0, uncoated)",1200.0,266.6,75.0,found,False
+10.1002/eem2.70302,"mangrove wood (HCl-washed), pyrolysed 1400 C",1400.0,258.6,78.0,found,False
+10.1002/eem2.70302,"mangrove wood HC (1200 C) coated with 5 wt% pitch-derived soft carbon, re-carbonised 1200 C",1200.0,,78.0,found,False
+10.1002/eem2.70302,"mangrove wood HC (1200 C) coated with 10 wt% pitch-derived soft carbon, re-carbonised 1200 C",1200.0,291.5,82.0,found,False
+10.1002/eem2.70302,"mangrove wood HC (1200 C) coated with 15 wt% pitch-derived soft carbon, re-carbonised 1200 C",1200.0,283.2,79.0,found,False
+10.1039/d5sc04575d,"bamboo powder, partially de-lignified",,291.0,88.0,found,False
+10.1039/d5sc04575d,"bamboo powder, partially de-lignified",,,,found,False
+10.1039/d5sc04575d,"bamboo powder, partially de-lignified (HC-3 wt% P anode)",,,,found,False
+10.1002/adsu.202500027,spent coffee grounds,1300.0,173.0,,found,False
+10.1002/adsu.202500027,spent coffee grounds,1300.0,,,found,False
+10.1002/batt.202400428,D-glucose,1500.0,,91.67,found,False
+10.1002/batt.202400428,D-glucose,1500.0,311.0,,found,False
+10.1002/batt.202400428,D-glucose,1500.0,,90.68,found,False
+10.1002/cey2.70047,balsa wood,1600.0,389.6,90.7,found,False
+10.1002/cey2.70047,bamboo,1600.0,350.6,,found,False
+10.1002/cey2.70047,birch wood,1600.0,346.7,,found,False
+10.1002/elt2.70061,lignin,1600.0,322.0,,found,False
+10.1002/elt2.70061,lignin,1600.0,,,found,False
+10.1002/elt2.70061,lignin,1600.0,314.0,,found,False
+10.1002/elt2.70061,lignin,1300.0,309.0,,found,False
+10.1039/d5se00645g,holm oak waste (Quercus Ilex),1000.0,200.0,38.9,found,False
+10.1002/batt.202500295,Citrus limon (lemon) leaves; Si/HC composite (inherent Si),900.0,248.0,,found,False
+10.1002/batt.202500295,Citrus limon (lemon) leaves; Si/HC composite (inherent Si),1100.0,261.0,79.8,found,False
+10.1002/batt.202500295,Citrus limon (lemon) leaves; Si/HC composite (inherent Si),1300.0,212.0,,found,False
+10.1002/batt.202500295,"Citrus limon (lemon) leaves; Si/HC composite, metal impurities removed after carbonization",1100.0,,52.7,found,False
+10.1002/cey2.70206,"cassava starch (pristine, direct carbonization)",1400.0,341.3,89.15,found,False
+10.1002/cey2.70206,"cassava starch, pre-oxidized (self-carbonylation 3D cross-linked)",1400.0,384.1,92.36,found,False
+10.1002/cey2.70206,"cassava starch (pristine, direct carbonization)",1400.0,222.1,78.6,found,False
+10.1002/cey2.70206,"cassava starch, pre-oxidized (self-carbonylation 3D cross-linked)",1400.0,346.1,81.7,found,False
+10.1039/d0ra03212c,Estonian peat,1400.0,321.0,77.0,number_only,False
+10.1039/d0ra03212c,Estonian peat,1000.0,301.0,74.0,number_only,False
+10.1039/d0ra03212c,Estonian peat,1100.0,328.0,75.0,number_only,False
+10.1039/d0ra03212c,Estonian peat,1200.0,326.0,75.0,number_only,False
+10.1039/d0ra03212c,Estonian peat,1300.0,329.0,78.0,number_only,False
+10.1039/d0ra03212c,Estonian peat,1500.0,333.0,74.0,number_only,False
+10.48550/arxiv.2510.12833,bamboo,1300.0,,80.0,found,False
+10.48550/arxiv.2510.12833,bamboo,1000.0,,78.4,found,False
+10.1002/advs.202510328,coffee grounds (sulfuric acid-assisted hydrothermal carbonization),1300.0,386.0,70.0,found,False
+10.1002/advs.202510328,"coffee grounds (hydrothermal carbonization, no acid)",1300.0,307.0,64.0,found,False
+10.1002/advs.202510328,"coffee grounds (direct pyrolysis, no pretreatment)",1300.0,260.0,56.0,found,False
+10.1002/bte2.20220054,phenolic resin,1200.0,267.1,46.3,found,False
+10.1002/bte2.20220054,sucrose,1200.0,246.4,77.2,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (5:5 mass ratio),1200.0,323.0,86.4,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (7:3 mass ratio),1200.0,264.6,51.6,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (4:6 mass ratio),1200.0,306.5,85.7,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (3:7 mass ratio),1200.0,287.8,84.7,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (5:5 mass ratio),1400.0,303.6,86.2,found,False
+10.1002/bte2.20220054,phenolic resin/sucrose cross-linked (5:5 mass ratio),1000.0,,,found,False
+10.1002/cey2.713,lotus seed shell (zinc gluconate-assisted catalytic carbonization),1200.0,224.9,,found,False
+10.1002/cey2.713,lotus seed shell (zinc gluconate-assisted catalytic carbonization),1400.0,348.5,92.84,found,False
+10.1002/cey2.713,lotus seed shell (zinc gluconate-assisted catalytic carbonization),1600.0,274.5,,found,False
+10.1002/cey2.713,"lotus seed shell (no zinc gluconate, control)",,291.0,86.6,found,False
+10.1007/s10800-021-01609-2,Chlorella vulgaris algae,850.0,,,found,False
+10.1007/s10800-021-01609-2,Chlorella vulgaris algae,1100.0,,,found,False
+10.1007/s10800-021-01609-2,"commercial synthetic hard carbon (Carbotron P, Kureha)",,,,found,False
+10.1039/d5ta01104c,"almond shell (no pretreatment, direct carbonization)",1100.0,263.4,80.0,found,False
+10.1039/d5ta01104c,"almond shell (acidic hydrothermal pretreatment, 1 M H2SO4)",1100.0,290.1,80.1,found,False
+10.1039/d5ta01104c,"almond shell (neutral hydrothermal pretreatment, pure water)",1100.0,317.1,85.9,found,False
+10.55713/jmmm.v36i1.2555,corn cob (CDHC-1300),1300.0,311.0,80.0,found,False
+10.55713/jmmm.v36i1.2555,bamboo,,,92.4,found,False
+10.55713/jmmm.v36i1.2555,"coconut shell (CSZ, ZnCl2)",,310.0,,found,False
+10.55713/jmmm.v36i1.2555,orange peel (HC-1300),1300.0,234.0,,found,False
+10.55713/jmmm.v36i1.2555,camphor wood sawdust,,,,found,False
+10.55713/jmmm.v36i1.2555,waste maize cob,,300.0,86.0,found,False
+10.55713/jmmm.v36i1.2555,marine sponge (K-SS),,321.4,,found,False
+10.55713/jmmm.v36i1.2555,marine sponge (Na-SS),,334.9,,found,False
+10.55713/jmmm.v36i1.2555,marine sponge (Zn-SS),,347.4,,found,False
+10.55713/jmmm.v36i1.2555,algal bloom (cyanobacteria),,,,found,False
+10.55713/jmmm.v36i1.2555,"coal (HC-M-CO2, dry-ice ball milling)",,308.1,,found,False
+10.55713/jmmm.v36i1.2555,petroleum-derived amorphous carbon,,270.0,,found,False
+10.55713/jmmm.v36i1.2555,anthracite (PA-1200),1200.0,222.0,,found,False
+10.55713/jmmm.v36i1.2555,phenolic resin (asphalt soft-carbon coated),,309.8,88.2,found,False
+10.55713/jmmm.v36i1.2555,phenolic resin,,,85.0,found,False
+10.1002/advs.202512483,alkali(NaOH)-etched bituminous coal (ABC),1400.0,270.3,78.0,found,False
+10.1002/advs.202512483,phenolic resin (PR),1400.0,313.9,75.2,found,False
+10.1002/advs.202512483,"alkali-etched bituminous coal + phenolic resin coating (ABC-PR, ABC:PR=1:0.8 wt)",1400.0,307.72,89.44,found,False
+10.1002/advs.202512483,alkali-etched bituminous coal + phenolic resin + 20 wt% zinc acetate template (ABC-PR-ZA(20%)),1400.0,354.24,88.8,found,False
+10.1002/advs.202512483,"alkali-etched bituminous coal + phenolic resin + 20 wt% zinc acetate template, air pre-oxidized (ABC-PR-ZAX(20%))",1400.0,370.96,92.5,found,False
+10.1002/advs.202512483,"bituminous coal (no NaOH etch) + phenolic resin + 20 wt% zinc acetate template, air pre-oxidized (BC-PR-ZAX(20%))",1400.0,297.7,81.1,found,False
+10.1002/advs.202512483,ABC-PR-ZAX(20%) coal-derived HC anode vs Na3V2(PO4)3 cathode,1400.0,,,found,False
+10.1002/celc.202201117,corncob (corncob waste),950.0,,59.4,found,False
+10.1002/celc.202201117,corncob (corncob waste),950.0,,54.7,found,False
+10.1002/celc.202201117,corncob (corncob waste),950.0,,43.2,found,False
+10.1002/cnl2.70112,"bamboo powder (small particle, ~22.6 μm)",1400.0,305.0,,found,False
+10.1002/cnl2.70112,"bamboo powder (medium particle, ~42.9 μm; abstract states ~52.7 μm)",1400.0,310.0,,found,False
+10.1002/cnl2.70112,"bamboo powder (large particle, ~299.3 μm)",1400.0,270.0,,found,False
+10.1002/cnl2.70112,bamboo-derived HCM anode vs Prussian blue (PB) cathode,1400.0,,81.3,found,False
+10.1002/advs.202513835,"coal (raw, no pre-oxidation)",1300.0,216.0,59.6,found,False
+10.1002/advs.202513835,coal (air pre-oxidized at 300 C),1300.0,267.0,66.8,found,False
+10.1002/advs.202513835,coal (mixed-acid H2SO4/HNO3 pre-oxidized),1300.0,264.0,64.0,found,False
+10.1002/advs.202513835,coal (alkali-oxygen H2O2/NaOH pre-oxidized),1300.0,308.0,80.1,found,False
+10.1002/celc.202500195,TEMPO-oxidized cellulose from spruce sawdust (+ MIL-100(Fe) catalyst),1000.0,,24.0,found,False
+10.1039/d4sc01395f,glucose (undoped),,282.6,77.7,number_only,False
+10.1039/d4sc01395f,"glucose + phytic acid (P-doped, 0.06 at% P)",,308.4,90.7,number_only,False
+10.1039/d4sc01395f,"glucose + phytic acid (P-doped, 0.26 at% P)",,343.8,92.2,number_only,False
+10.1039/d4sc01395f,"glucose + phytic acid (P-doped, 0.32 at% P)",,301.1,90.2,number_only,False
+10.1039/d4sc01395f,"glucose + phytic acid (PHC-0.2 anode, 0.26 at% P)",,,85.0,found,False
+10.56028/aetr.10.1.159.2024,highly volatile bituminous coal (Joule-heated rapid pyrolysis),1200.0,274.0,80.0,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C)",1200.0,236.7,80.9,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C, CVD low coating)",1200.0,,,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C, CVD coating)",1200.0,247.8,85.8,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C, CVD thick coating)",1200.0,189.9,78.7,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C, CVD coating + post-heat 1200 °C)",1200.0,295.5,91.6,found,False
+10.1002/advs.202515146,"coal tar pitch (hyper-crosslinked, carbonized 1200 °C, CVD coating + post-heat 1400 °C)",1200.0,,,found,False
+10.1002/cey2.111,Magnolia grandiflora Lima leaf,1200.0,315.0,69.4,found,False
+10.1021/acs.energyfuels.3c01040,waste hemp hurd (Cannabis sativa L.),700.0,,,number_only,False
+10.1021/acs.energyfuels.3c01040,waste hemp hurd (Cannabis sativa L.),800.0,,,number_only,False
+10.1039/d4sc04584j,primitive gourd (potassium-rich),1400.0,292.5,86.4,found,False
+10.1021/acsaem.0c01614,glucose (with citric acid catalyst),1000.0,,72.0,found,False
+10.1021/acsaem.0c01614,glucose (with citric acid catalyst),1300.0,,83.0,found,False
+10.1021/acsaem.0c01614,glucose (with citric acid catalyst),1500.0,,74.0,found,False
+10.1021/acsaem.0c01614,glucose (with citric acid catalyst),1700.0,,76.0,found,False
+10.1021/acsaem.0c01614,glucose (with citric acid catalyst),1900.0,,66.0,found,False

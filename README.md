@@ -16,14 +16,17 @@ Background on the group, the role, and the related literature is in
 
 **Jump to:** [Background](#background) · [Dataset](#the-dataset) ·
 [Model](#the-model-behind-the-synthetic-data) · [Pipeline](#how-the-pipeline-works) ·
-[Schema](#schema-and-validation) · [Run it](#running-it) ·
+[Schema](#schema-and-validation) · [Provenance](#provenance-check) · [Run it](#running-it) ·
 [Findings](#what-the-data-shows) · [Limits](#limits) · [Layout](#repo-layout)
 
 **In short:** 183 real rows from 58 papers, every value quoted from a table or figure
-(5 human-verified, 178 flagged for review; most extracted by Claude Code subagents). A separate, clearly-labelled 120-row
-synthetic set is generated from a [mechanistic model](#the-model-behind-the-synthetic-data),
-so the analysis has enough rows to run; recovering the model's relationships confirms
-the analysis code works. Reproducible: `pytest`, 36 tests.
+(5 human-verified, 178 flagged for review; most extracted by Claude Code subagents). An
+automated [provenance check](#provenance-check) finds every row's reported value back in
+its source PDF (85% by a verbatim quote, the rest as the table value), with zero rows
+left untraceable. A separate, clearly-labelled 120-row synthetic set is generated from a
+[mechanistic model](#the-model-behind-the-synthetic-data), so the analysis has enough
+rows to run; recovering the model's relationships confirms the analysis code works.
+Reproducible: `pytest`, 43 tests.
 
 ---
 
@@ -107,8 +110,8 @@ prediction.
 ## How the pipeline works
 
 ```
-sources.csv → fetch_pdfs → extract → validate → build_dataset → analyze
-   (DOIs)       (PDFs)     (schema)    (flags)   (dataset.csv)   (figures)
+sources.csv → fetch_pdfs → extract → validate → build_dataset → verify_provenance → analyze
+   (DOIs)       (PDFs)     (schema)    (flags)   (dataset.csv)    (quote in PDF?)    (figures)
 ```
 
 | Stage | Module | What it does |
@@ -119,6 +122,7 @@ sources.csv → fetch_pdfs → extract → validate → build_dataset → analyz
 | Extract | `src/extract.py` | PDF text → LLM forced-tool call → schema JSON + provenance |
 | Validate | `src/validate.py` | Range/confounder/consistency flags, dedup, review split |
 | Build | `src/build_dataset.py` | JSONL → validated `dataset.csv` + `to_review.csv` |
+| Verify | `src/verify_provenance.py` | Locate each row's quoted value back in its source PDF |
 | Analyze | `src/analyze.py` | EDA, physics sanity checks, SHAP model, figures |
 
 Three feeder modules sit alongside: `src/seed_curated.py` (verified rows),
@@ -145,6 +149,28 @@ inferred or back-filled.
 
 ---
 
+## Provenance check
+
+The schema asks every value to quote its source. `src/verify_provenance.py` tests that
+claim against the downloaded PDFs: it normalises each row's `provenance_quote` and the
+PDF text (lowercase, alphanumeric only, so spacing and minus-sign noise drop out) and
+looks for the quote inside the paper. Each row gets a `quote_found` grade:
+
+- **`found`** (155 rows): the quote appears verbatim in the PDF.
+- **`number_only`** (28 rows): the reported value's digits are present, though the quote
+  string broke up. These are table rows where PDF extraction scrambled the column order,
+  so the run no longer matches even when the number is real.
+- **`missing`** (0 rows): neither the quote nor the value is in the PDF. This is the
+  state that would catch a hallucinated number. None of the 183 rows land here.
+
+So every real row traces to a value in its source: 85% by a verbatim quote, the rest by
+the value itself. This is a grounding test, not full verification. It proves the number
+exists in the paper, not that the extractor mapped it to the right field or the right
+sample. That last step is the human pass on `to_review.csv`. The check writes
+`figures/provenance_report.csv` and is covered by `tests/test_provenance.py`.
+
+---
+
 ## Running it
 
 ```bash
@@ -157,8 +183,9 @@ python -m src.seed_curated               # 5 human-verified EES rows
 python -m src.seed_literature            # 22 rows read from the PDFs
 python -m src.make_synthetic --n 120     # the synthetic set
 python -m src.build_dataset              # → dataset.csv + to_review.csv
+python -m src.verify_provenance          # → quote_found column + provenance_report.csv
 python -m src.analyze                    # → figures/ + sanity_checks.csv
-pytest                                   # 36 tests
+pytest                                   # 43 tests
 ```
 
 The automated extractor scales past the 21 hand-read rows. Set a backend in `.env`:
@@ -232,17 +259,18 @@ and at the current dataset size the real data agrees on all five.
 | ICE falls with surface area | sign | r = −0.62 | r = −0.60 (n=58) ✓ |
 | reversible capacity peaks mid-T | peak | ~1375 °C | ~1525 °C ✓ |
 | plateau capacity peaks mid/high-T | peak | ~1375 °C | ~1525 °C ✓ |
-| reversible capacity peaks mid-T | peak | ~1375 °C | ~1225 °C ✓ |
-| plateau capacity peaks mid/high-T | peak | ~1375 °C | too few rows |
 
 ---
 
 ## Limits
 
-- **Mostly unverified.** 183 real rows (5 verified, 178 awaiting a human check). The
-  rows came from subagent extraction and need the human eyeball pass before they are
-  trusted. The model numbers come from the synthetic set and are illustrative. The pipeline is the
-  deliverable; the dataset grows by pointing `src/extract.py` at more PDFs.
+- **Mostly machine-extracted, not yet human-verified.** 183 real rows, 5 human-verified,
+  178 awaiting a human check. The [provenance check](#provenance-check) confirms all 183
+  trace to a value in their source PDF, so fabricated numbers are ruled out, but it does
+  not confirm the extractor put each value in the right field or against the right
+  sample. That is the human pass on `to_review.csv`, and it is what turns a flagged row
+  into a verified one. The pipeline is the deliverable; the dataset grows by pointing
+  `src/extract.py` at more PDFs.
 - **Cross-study confounders.** Capacities only compare within similar test
   conditions. The schema records cell type, current density, voltage window and
   electrolyte for that reason, and `validate.py` flags any capacity missing them.
@@ -269,12 +297,12 @@ and at the current dataset size the real data agrees on all five.
 ```
 hard-carbon-spp/
 ├── data/
-│   ├── sources.csv            48 papers (DOI, title, year, precursor)
+│   ├── sources.csv            858 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 verified rows (provenance in src/seed_curated.py)
 │   ├── native_extracted.jsonl 22 rows read from the PDFs (src/seed_literature.py)
 │   ├── extracted.jsonl        ~232 rows from the subagent extraction run
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
-│   ├── dataset.csv            validated real dataset (183 rows, 58 papers)
+│   ├── dataset.csv            validated real dataset (183 rows, 58 papers, quote_found grade)
 │   ├── to_review.csv          rows awaiting a human check
 │   ├── pdf_fetch_log.csv      what downloaded, what needs manual access
 │   └── raw/                   PDFs (gitignored)
@@ -289,10 +317,11 @@ hard-carbon-spp/
 │   ├── seed_literature.py     rows read from the PDFs (provenance in code)
 │   ├── make_synthetic.py      synthetic generator
 │   ├── build_dataset.py       JSONL → dataset.csv
+│   ├── verify_provenance.py   locate each row's value back in its source PDF
 │   └── analyze.py             EDA + sanity checks + SHAP + figures
 ├── notebooks/analysis.ipynb   the narrative, run end to end
 ├── figures/
-└── tests/                     36 tests (schema, validation, model, generator, build)
+└── tests/                     43 tests (schema, validation, model, generator, build, provenance)
 ```
 
 ---

@@ -57,7 +57,7 @@ def test_synthetic_encodes_known_physics():
     assert p_mid > p_lo and p_mid > p_hi
 
 
-def test_sanity_harness_passes_on_synthetic():
+def test_sanity_checks_pass_on_synthetic():
     import pandas as pd
     syn = pd.DataFrame(generate(n=200, seed=3))
     checks = sanity_checks(syn, pd.DataFrame())
