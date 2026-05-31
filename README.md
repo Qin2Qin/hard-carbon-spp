@@ -26,7 +26,13 @@ its source PDF (85% by a verbatim quote, the rest as the table value), with zero
 left untraceable. A separate, clearly-labelled 120-row synthetic set is generated from a
 [mechanistic model](#the-model-behind-the-synthetic-data), so the analysis has enough
 rows to run; recovering the model's relationships confirms the analysis code works.
-Reproducible: `pytest`, 43 tests.
+Reproducible: `pytest`, 95 tests.
+
+![reversible capacity vs pyrolysis temperature](figures/03_capacity_vs_temperature.png)
+
+*Reversible capacity rises then falls with pyrolysis temperature. Gold stars are 118
+real literature points, each traced to a paper; blue is the synthetic model that lets
+the pipeline run at scale. [How to read this](#what-the-data-shows).*
 
 ---
 
@@ -187,10 +193,16 @@ python -m src.make_synthetic --n 120     # the synthetic set
 python -m src.build_dataset              # → dataset.csv + to_review.csv
 python -m src.verify_provenance          # → quote_found column + provenance_report.csv
 python -m src.analyze                    # → figures/ + sanity_checks.csv
-pytest                                   # 43 tests
+pytest                                   # 95 tests
 ```
 
-The automated extractor scales past the 21 hand-read rows. Set a backend in `.env`:
+The seed, synthetic, build, analyze and test steps run offline from the committed
+files, so a reviewer can rebuild `dataset.csv` and every figure without any keys.
+`expand_sources` and `fetch_pdfs` need the network; `verify_provenance` needs the
+downloaded PDFs in `data/raw/` (gitignored), and its result already ships as the
+`quote_found` column.
+
+The automated extractor scales past the 27 seed rows. Set a backend in `.env`:
 `EXTRACT_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`, or `EXTRACT_PROVIDER=openrouter`
 with `OPENROUTER_API_KEY` (any model, Claude or DeepSeek). Then:
 
@@ -219,12 +231,10 @@ temperature, ICE falls with surface area, and reversible and plateau capacity bo
 peak near 1500 °C. That the bulk extraction passes these checks is evidence it is not
 noise; random numbers would not line up with the physics.
 
-**Reversible capacity vs pyrolysis temperature.** A rise then a fall. The 118 real
-points (gold stars) span 700-2000 °C and trace their own volcano, peaking around
-1200-1500 °C. They sit above the synthetic mean because published papers report
+**Reversible capacity vs pyrolysis temperature** (the figure at the top). A rise then a
+fall. The 118 real points (gold stars) span 700-2000 °C and trace their own volcano,
+peaking near 1500 °C. They sit above the synthetic mean because published papers report
 optimised samples while the model represents a typical carbon; the shape is the same.
-
-![capacity vs temperature](figures/03_capacity_vs_temperature.png)
 
 **ICE vs surface area.** ICE climbs as BET area drops, on the 58 real rows that report
 both (r = −0.60, close to the model's −0.62).
@@ -302,7 +312,7 @@ hard-carbon-spp/
 │   ├── sources.csv            858 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 verified rows (provenance in src/seed_curated.py)
 │   ├── native_extracted.jsonl 22 rows read from the PDFs (src/seed_literature.py)
-│   ├── extracted.jsonl        ~232 rows from the subagent extraction run
+│   ├── extracted.jsonl        232 rows from the subagent extraction run
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
 │   ├── dataset.csv            validated real dataset (183 rows, 58 papers, quote_found grade)
 │   ├── to_review.csv          rows awaiting a human check
@@ -323,7 +333,7 @@ hard-carbon-spp/
 │   └── analyze.py             EDA + sanity checks + SHAP + figures
 ├── notebooks/analysis.ipynb   the narrative, run end to end
 ├── figures/
-└── tests/                     43 tests (schema, validation, model, generator, build, provenance)
+└── tests/                     95 tests (schema, validation, model, generator, build, provenance, stress)
 ```
 
 ---
