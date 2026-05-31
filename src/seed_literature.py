@@ -27,14 +27,14 @@ LITERATURE: list[dict] = [
          year=2017, precursor="pinecone", precursor_class="biomass-other",
          pyrolysis_temp_C=1400.0, pyrolysis_dwell_h=2.0, heating_rate_C_min=5.0,
          cell_type="half", current_density_mAg=30.0,
-         electrolyte="1 M NaClO4 in EC/DEC (1:1 v/v)",
+         electrolyte="1 M NaClO4 in EC/DEC (1:1 v/v)", bet_ssa_m2g=40.0,
          reversible_capacity_mAhg=370.0, ice_pct=85.4,
-         source_table_or_figure="text (electrochemistry section)",
+         source_table_or_figure="text; Table 1",
          verified=False, extraction_confidence=0.85,
-         provenance_quote=("'The PHC carbonized at 1400 C ... delivering a reversible "
-                           "capacity of 370 mA h g-1 (the third cycle) at 30 mA g-1 ... "
-                           "high initial coulombic efficiency of 85.4%.' Half cells "
-                           "(CR2025), Na foil, 1 M NaClO4 in EC/DEC.")),
+         provenance_quote=("'The PHC carbonized at 1400 C ... reversible capacity of 370 "
+                           "mA h g-1 (third cycle) at 30 mA g-1 ... ICE 85.4%.' Table 1 "
+                           "SBET series (500-1600 C: 393/557/400/395/239/75/40/4 m2 g-1) "
+                           "gives PHC-1400 = 40 m2 g-1. Half cells, 1 M NaClO4 in EC/DEC.")),
 
     # --- Rosewood low-T closed pore, Sustainable Energy 2022, 10.1002/sus2.60 ---
     dict(doi="10.1002/sus2.60",
@@ -213,14 +213,16 @@ LITERATURE: list[dict] = [
          title="From micropores to ultra-micropores inside hard carbon: toward enhanced capacity in sodium-ion storage",
          year=2021, precursor="carbon via molten diffusion-carbonization (LCGC)",
          precursor_class="non-biomass",
-         current_density_mAg=30.0, reversible_capacity_mAhg=346.0, ice_pct=80.6,
+         current_density_mAg=30.0, bet_ssa_m2g=48.0,
+         reversible_capacity_mAhg=346.0, ice_pct=80.6,
          closed_pore_note="~90% of capacity below 1 V (ultra-micropores, high plateau)",
          source_table_or_figure="Abstract; text",
          verified=False, extraction_confidence=0.6,
          cycling_note="carbonisation temperature not isolated from read text -> temp null",
          provenance_quote=("'the designed carbon anode displays an enhanced capacity of 346 "
                            "mAh g-1 at 30 mA g-1 with a high ICE value of ~80.6% and most of "
-                           "the capacity (~90%) is below 1 V.'")),
+                           "the capacity (~90%) is below 1 V'; 'SBET ... reduced ... to 48 "
+                           "m2 g-1' for the designed ultra-microporous carbon (N2).")),
 
     # --- Electrolyte-desolvation HC, Nat. Commun. 2024, 10.1038/s41467-024-47522-y ---
     dict(doi="10.1038/s41467-024-47522-y",
