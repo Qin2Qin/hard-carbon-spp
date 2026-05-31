@@ -29,7 +29,10 @@ import copy
 import json
 import os
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from threading import Lock
 
 import fitz  # pymupdf
 
@@ -142,31 +145,43 @@ def _call_anthropic(system: str, user: str, tool: dict, model: str, api_key: str
     return []
 
 
-def _call_openrouter(system: str, user: str, tool: dict, model: str, api_key: str) -> list:
+def _call_openrouter(system: str, user: str, tool: dict, model: str,
+                     api_key: str, retries: int = 3) -> list:
+    """OpenRouter via the OpenAI SDK. Retries transient errors and truncated/
+    malformed tool arguments (both happen intermittently under load)."""
     import openai
-    client = openai.OpenAI(api_key=api_key, base_url=OPENROUTER_BASE)
-    resp = client.chat.completions.create(
-        model=model, max_tokens=8192,
-        messages=[{"role": "system", "content": system},
-                  {"role": "user", "content": user}],
-        tools=[_openai_tool(tool)],
-        tool_choice={"type": "function", "function": {"name": tool["name"]}},
-    )
-    msg = resp.choices[0].message
-    if msg.tool_calls:
+    client = openai.OpenAI(api_key=api_key, base_url=OPENROUTER_BASE, timeout=180)
+    last = None
+    for attempt in range(retries):
         try:
-            return json.loads(msg.tool_calls[0].function.arguments).get("samples", [])
-        except (json.JSONDecodeError, AttributeError):
-            return []
-    # Some models answer in prose despite tool_choice; salvage a JSON object.
-    if msg.content:
-        m = re.search(r"\{.*\}", msg.content, re.S)
-        if m:
+            resp = client.chat.completions.create(
+                model=model, max_tokens=16000,
+                messages=[{"role": "system", "content": system},
+                          {"role": "user", "content": user}],
+                tools=[_openai_tool(tool)],
+                tool_choice={"type": "function", "function": {"name": tool["name"]}},
+            )
+        except Exception as e:                       # transient API/parse error
+            last = str(e)[:120]
+            time.sleep(3 * (attempt + 1))
+            continue
+        msg = resp.choices[0].message
+        if msg.tool_calls:
             try:
-                return json.loads(m.group(0)).get("samples", [])
-            except json.JSONDecodeError:
-                return []
-    return []
+                return json.loads(msg.tool_calls[0].function.arguments).get("samples", [])
+            except (json.JSONDecodeError, AttributeError):
+                last = "truncated/malformed tool args"   # likely hit token cap; retry
+                time.sleep(2)
+                continue
+        if msg.content:                              # answered in prose; salvage JSON
+            m = re.search(r"\{.*\}", msg.content, re.S)
+            if m:
+                try:
+                    return json.loads(m.group(0)).get("samples", [])
+                except json.JSONDecodeError:
+                    pass
+        return []                                    # clean empty: model found nothing
+    raise RuntimeError(f"openrouter failed after {retries} tries: {last}")
 
 
 def extract_from_text(text: str, doi: str, title: str, year: int,
@@ -200,7 +215,7 @@ def slug(doi: str) -> str:
 
 def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
         model: str = DEFAULT_MODEL, provider: str = DEFAULT_PROVIDER,
-        limit: int | None = None, dry_run: bool = False):
+        limit: int | None = None, dry_run: bool = False, workers: int = 6):
     sources = load_sources(sources_csv)
     by_slug = {slug(r["doi"]): r for r in sources}
 
@@ -243,35 +258,47 @@ def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
         return []
     print(f"Extracting with provider={provider}, model={model}\n")
 
+    # Process papers concurrently (OpenRouter handles parallel calls). Each paper's
+    # validated rows are written and flushed as its future completes, under a lock,
+    # so progress is visible and an interrupted run still leaves partial results.
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     all_rows, n_ok, n_bad = [], 0, 0
-    for p, r in jobs:
+    lock = Lock()
+
+    def process(p, r):
         text = pdf_to_text(p)
         if not text.strip():
-            print(f"  ! {p.name}: no extractable text, skipping")
-            continue
+            return p, [], 0, "no extractable text"
         try:
             samples = extract_from_text(text, r["doi"], r.get("title", ""),
                                         int(r.get("year") or 0), model=model,
                                         provider=provider, api_key=api_key)
         except Exception as e:
-            print(f"  ! {p.name}: extraction call failed: {e}")
-            continue
+            return p, [], 0, f"call failed: {str(e)[:100]}"
+        kept, bad = [], 0
         for s in samples:
             try:
                 HardCarbonRecord(**s)  # validate; raises on bad data
                 s["_flags"] = [str(f) for f in check_record(s)]
-                all_rows.append(s)
-                n_ok += 1
-            except Exception as e:
-                n_bad += 1
-                print(f"  ! {p.name}: a sample failed validation: {str(e).splitlines()[0][:120]}")
-        print(f"  {p.name}: {len(samples)} samples extracted")
+                kept.append(s)
+            except Exception:
+                bad += 1
+        return p, kept, bad, f"{len(samples)} extracted, {len(kept)} kept"
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        for row in all_rows:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"\nWrote {n_ok} validated rows ({n_bad} rejected) to {out_path}")
+    with open(out_path, "w", encoding="utf-8") as fout:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(process, p, r): p for p, r in jobs}
+            for i, fut in enumerate(as_completed(futs), 1):
+                p, kept, bad, msg = fut.result()
+                with lock:
+                    for s in kept:
+                        fout.write(json.dumps(s, ensure_ascii=False) + "\n")
+                    fout.flush()
+                    all_rows.extend(kept)
+                    n_ok += len(kept)
+                    n_bad += bad
+                print(f"  [{i}/{len(jobs)}] {p.name}: {msg} (total {n_ok})", flush=True)
+    print(f"\nWrote {n_ok} validated rows ({n_bad} rejected) to {out_path}", flush=True)
     return all_rows
 
 
@@ -287,11 +314,13 @@ def main():
                     choices=["anthropic", "openrouter"])
     ap.add_argument("--model", default=model)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--workers", type=int, default=6,
+                    help="concurrent papers (OpenRouter handles parallel calls)")
     ap.add_argument("--dry-run", action="store_true",
                     help="show which PDFs match which sources; make no API calls")
     args = ap.parse_args()
     run(args.pdf_dir, args.sources, args.out, args.model, args.provider,
-        args.limit, args.dry_run)
+        args.limit, args.dry_run, args.workers)
 
 
 if __name__ == "__main__":
