@@ -1,0 +1,7 @@
+relationship,expected_sign,synthetic_r,synthetic_pass,real_r,real_n
+rev capacity vs BET SSA,-,-0.45,True,,2
+plateau vs pyrolysis temp,+,0.82,True,,0
+plateau vs d002,-,-0.8,True,,0
+plateau vs BET SSA,-,-0.55,True,,0
+ICE vs BET SSA,-,-0.73,True,,1
+d002 vs pyrolysis temp,-,-0.97,True,,0
