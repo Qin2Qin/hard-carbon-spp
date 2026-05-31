@@ -6,7 +6,7 @@ numbers are invented. The file lives in synthetic_dataset.csv, separate from the
 real dataset.csv, and the analysis always reports the two apart.
 
 Why it exists: the real extracted dataset is small, so it cannot exercise an EDA +
-model + SHAP pipeline or a sanity-check harness on its own. This generator draws a
+model + SHAP pipeline or sanity checks on its own. This generator draws a
 precursor and a pyrolysis temperature, evaluates the two-reservoir model in
 src/theory.py (sloping capacity from defects, plateau from closed pores, ICE from
 SEI loss), then adds sample-to-sample parameter spread, measurement noise, and a

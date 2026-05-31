@@ -12,8 +12,8 @@ What this produces (in figures/):
   sanity_checks.csv           each known relationship, expected vs observed sign
 
 The model and most figures run on the synthetic demo set, because the real
-extracted set is still small. That is stated on every figure. The sanity-check
-harness is the important part: if the pipeline could not reproduce the known
+extracted set is still small. That is stated on every figure. The sanity checks
+are the important part: if the pipeline could not reproduce the known
 temperature/capacity and structure/plateau trends, the extraction or the schema
 would be broken. Recovering them on synthetic validates the analysis code;
 recovering them on real data (as n grows) is the actual science.
