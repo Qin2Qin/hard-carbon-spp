@@ -1,7 +1,6 @@
-relationship,expected_sign,synthetic_r,synthetic_pass,real_r,real_n
-rev capacity vs BET SSA,-,-0.45,True,-0.94,4
-plateau vs pyrolysis temp,+,0.82,True,,1
-plateau vs d002,-,-0.8,True,,0
-plateau vs BET SSA,-,-0.55,True,,0
-ICE vs BET SSA,-,-0.73,True,-1.0,3
-d002 vs pyrolysis temp,-,-0.97,True,0.89,4
+check,kind,expected,synthetic,pass,real
+d002 falls with temperature,sign,-,r=-0.95,True,r=0.83 (n=5)
+surface area falls with temperature,sign,-,r=-0.45,True,r=-0.75 (n=6)
+ICE falls with surface area,sign,-,r=-0.62,True,r=-1.00 (n=3)
+reversible capacity peaks mid-T,peak,1150-1650 C,peak ~1375 C,True,peak ~1225 C
+plateau capacity peaks mid/high-T,peak,1250-1800 C,peak ~1375 C,True,too few rows

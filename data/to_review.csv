@@ -1,22 +1,23 @@
 index,doi,schema_ok,schema_error,n_flags,flags,duplicate_of,needs_review
 5,10.1039/c7ra07231g,True,,0,,,True
 6,10.1002/sus2.60,True,,1,[high] cell_type: capacity reported without testing conditions (cell_type missing),,True
-7,10.1038/s41467-023-39637-5,True,,1,[high] cell_type: capacity reported without testing conditions (cell_type missing),,True
-8,10.20517/energymater.2025.08,True,,1,"[medium] d002_nm: 0.43 outside expected range [0.34, 0.42]",,True
-9,10.20517/energymater.2025.08,True,,0,,,True
-10,10.1002/celc.202500241,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7",,True
-11,10.1002/cey2.538,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
-12,10.1002/cey2.503,True,,0,,,True
-13,10.1038/srep35620,True,,2,[high] cell_type: capacity reported without testing conditions (cell_type missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7,,True
-14,10.1002/ente.202000730,True,,0,,,True
+7,10.1002/sus2.60,True,,0,,,True
+8,10.1038/s41467-023-39637-5,True,,1,[high] cell_type: capacity reported without testing conditions (cell_type missing),,True
+9,10.20517/energymater.2025.08,True,,1,"[medium] d002_nm: 0.43 outside expected range [0.34, 0.42]",,True
+10,10.20517/energymater.2025.08,True,,0,,,True
+11,10.1002/celc.202500241,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7",,True
+12,10.1002/cey2.538,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
+13,10.1002/cey2.503,True,,0,,,True
+14,10.1038/srep35620,True,,2,[high] cell_type: capacity reported without testing conditions (cell_type missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7,,True
 15,10.1002/ente.202000730,True,,0,,,True
-16,10.1002/cey2.191,True,,0,,,True
-17,10.1002/cey2.584,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
-18,10.1039/c6ta04273b,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
+16,10.1002/ente.202000730,True,,0,,,True
+17,10.1002/cey2.191,True,,0,,,True
+18,10.1002/cey2.584,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
 19,10.1039/c6ta04273b,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
 20,10.1039/c6ta04273b,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
-21,10.1007/s40820-020-00587-y,True,,2,[high] cell_type: capacity reported without testing conditions (cell_type missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7,,True
-22,10.1038/s41467-024-47522-y,True,,2,"[medium] ice_pct: 98.21 outside expected range [30.0, 95.0] | [medium] extraction_confidence: 0.55 below review threshold 0.7",,True
-23,10.20517/energymater.2024.63,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
+21,10.1039/c6ta04273b,True,,1,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing)",,True
+22,10.1007/s40820-020-00587-y,True,,2,[high] cell_type: capacity reported without testing conditions (cell_type missing) | [medium] extraction_confidence: 0.6 below review threshold 0.7,,True
+23,10.1038/s41467-024-47522-y,True,,2,"[medium] ice_pct: 98.21 outside expected range [30.0, 95.0] | [medium] extraction_confidence: 0.55 below review threshold 0.7",,True
 24,10.20517/energymater.2024.63,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
-25,10.1002/cey2.196,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
+25,10.20517/energymater.2024.63,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True
+26,10.1002/cey2.196,True,,2,"[high] cell_type,current_density_mAg: capacity reported without testing conditions (cell_type, current_density_mAg missing) | [medium] extraction_confidence: 0.5 below review threshold 0.7",,True

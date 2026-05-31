@@ -45,20 +45,23 @@ def test_synthetic_encodes_known_physics():
     df = pd.DataFrame(generate(n=200, seed=2))
     # ICE should fall as surface area rises
     assert df.ice_pct.corr(df.bet_ssa_m2g) < -0.4
-    # plateau capacity should rise with pyrolysis temperature
-    assert df.plateau_capacity_mAhg.corr(df.pyrolysis_temp_C) > 0.4
     # reversible capacity should peak in the middle, not at the extremes
     lo = df[df.pyrolysis_temp_C < 1100].reversible_capacity_mAhg.mean()
     mid = df[df.pyrolysis_temp_C.between(1300, 1600)].reversible_capacity_mAhg.mean()
     hi = df[df.pyrolysis_temp_C > 1800].reversible_capacity_mAhg.mean()
     assert mid > lo and mid > hi
+    # plateau capacity also peaks mid/high-T (closed pores form then graphitise away)
+    p_lo = df[df.pyrolysis_temp_C < 1100].plateau_capacity_mAhg.mean()
+    p_mid = df[df.pyrolysis_temp_C.between(1400, 1700)].plateau_capacity_mAhg.mean()
+    p_hi = df[df.pyrolysis_temp_C > 1850].plateau_capacity_mAhg.mean()
+    assert p_mid > p_lo and p_mid > p_hi
 
 
 def test_sanity_harness_passes_on_synthetic():
     import pandas as pd
     syn = pd.DataFrame(generate(n=200, seed=3))
     checks = sanity_checks(syn, pd.DataFrame())
-    assert checks["synthetic_pass"].all(), "synthetic data must reproduce all known signs"
+    assert checks["pass"].all(), "mechanistic synthetic data must reproduce all checks"
 
 
 def test_curated_seed_builds_and_validates(tmp_path):

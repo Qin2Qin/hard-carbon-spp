@@ -45,15 +45,18 @@ plt.rcParams.update({
 DESCRIPTORS = ["pyrolysis_temp_C", "pyrolysis_dwell_h", "d002_nm", "id_ig",
                "bet_ssa_m2g", "current_density_mAg"]
 
-# Known relationships (sign of the correlation we expect from the literature).
-# The harness checks the synthetic set reproduces them; this is pipeline QA.
-EXPECTED = [
-    ("reversible_capacity_mAhg", "bet_ssa_m2g", -1, "rev capacity vs BET SSA"),
-    ("plateau_capacity_mAhg", "pyrolysis_temp_C", +1, "plateau vs pyrolysis temp"),
-    ("plateau_capacity_mAhg", "d002_nm", -1, "plateau vs d002"),
-    ("plateau_capacity_mAhg", "bet_ssa_m2g", -1, "plateau vs BET SSA"),
-    ("ice_pct", "bet_ssa_m2g", -1, "ICE vs BET SSA"),
-    ("d002_nm", "pyrolysis_temp_C", -1, "d002 vs pyrolysis temp"),
+# Two kinds of known relationship. MONOTONIC ones have a fixed sign across the whole
+# temperature range; we check the sign of the correlation. PEAK ones rise then fall
+# (capacity and plateau both volcano), so a linear sign is meaningless; we check that
+# the binned-mean maximum lands in the expected temperature band.
+MONOTONIC = [
+    ("d002_nm", "pyrolysis_temp_C", -1, "d002 falls with temperature"),
+    ("bet_ssa_m2g", "pyrolysis_temp_C", -1, "surface area falls with temperature"),
+    ("ice_pct", "bet_ssa_m2g", -1, "ICE falls with surface area"),
+]
+PEAKS = [
+    ("reversible_capacity_mAhg", (1150, 1650), "reversible capacity peaks mid-T"),
+    ("plateau_capacity_mAhg", (1250, 1800), "plateau capacity peaks mid/high-T"),
 ]
 
 
@@ -66,20 +69,42 @@ def load_data(data_dir: Path):
 # --------------------------------------------------------------------------- #
 # Sanity checks
 # --------------------------------------------------------------------------- #
+def _peak_band(df: pd.DataFrame, target: str, width: int = 150) -> float | None:
+    """Centre of the temperature band with the highest mean target, or None."""
+    if df.empty or target not in df.columns or "pyrolysis_temp_C" not in df.columns:
+        return None
+    sub = df[[target, "pyrolysis_temp_C"]].dropna()
+    if len(sub) < 8:
+        return None
+    bins = np.arange(700, 2100, width)
+    g = sub.groupby(pd.cut(sub.pyrolysis_temp_C, bins), observed=True)[target].mean()
+    if g.empty or g.isna().all():
+        return None
+    top = g.idxmax()
+    return (top.left + top.right) / 2
+
+
 def sanity_checks(syn: pd.DataFrame, real: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for target, feature, exp_sign, label in EXPECTED:
+    for target, feature, sign, label in MONOTONIC:
         sub = syn[[target, feature]].dropna()
         r = sub[target].corr(sub[feature]) if len(sub) > 2 else np.nan
-        obs_sign = int(np.sign(r)) if pd.notna(r) else 0
         rsub = real[[target, feature]].dropna() if len(real) else pd.DataFrame()
         r_real = rsub[target].corr(rsub[feature]) if len(rsub) > 2 else np.nan
         rows.append({
-            "relationship": label, "expected_sign": "+" if exp_sign > 0 else "-",
-            "synthetic_r": round(r, 2) if pd.notna(r) else None,
-            "synthetic_pass": bool(obs_sign == exp_sign),
-            "real_r": round(r_real, 2) if pd.notna(r_real) else None,
-            "real_n": int(len(rsub)),
+            "check": label, "kind": "sign", "expected": "+" if sign > 0 else "-",
+            "synthetic": f"r={r:.2f}" if pd.notna(r) else "n/a",
+            "pass": bool(pd.notna(r) and int(np.sign(r)) == sign),
+            "real": f"r={r_real:.2f} (n={len(rsub)})" if pd.notna(r_real) else f"n={len(rsub)}",
+        })
+    for target, (lo, hi), label in PEAKS:
+        band = _peak_band(syn, target)
+        band_real = _peak_band(real, target)
+        rows.append({
+            "check": label, "kind": "peak", "expected": f"{lo}-{hi} C",
+            "synthetic": f"peak ~{band:.0f} C" if band else "n/a",
+            "pass": bool(band is not None and lo <= band <= hi),
+            "real": f"peak ~{band_real:.0f} C" if band_real else "too few rows",
         })
     return pd.DataFrame(rows)
 
@@ -229,10 +254,10 @@ def main():
 
     checks = sanity_checks(syn, real)
     checks.to_csv(args.figures / "sanity_checks.csv", index=False)
-    print("Physics sanity checks (synthetic reproduces known signs = pipeline OK):")
+    print("Physics sanity checks (the mechanistic model should reproduce these):")
     print(checks.to_string(index=False))
-    n_pass = int(checks["synthetic_pass"].sum())
-    print(f"\n  {n_pass}/{len(checks)} expected relationships reproduced on synthetic.\n")
+    n_pass = int(checks["pass"].sum())
+    print(f"\n  {n_pass}/{len(checks)} relationships reproduced on synthetic.\n")
 
     fig_missingness(real, syn, args.figures / "01_missingness.png")
     fig_corr_heatmap(syn, args.figures / "02_correlation_heatmap.png")

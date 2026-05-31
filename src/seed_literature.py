@@ -49,6 +49,17 @@ LITERATURE: list[dict] = [
          provenance_quote=("'the optimum sample exhibits a high capacity of 326 mAh/g "
                            "at 20 mA/g'. Table 1: ChT-1100 d002 0.386 nm, closed pore "
                            "volume 0.055 cm3/g. Cell type not stated in abstract -> null.")),
+    dict(doi="10.1002/sus2.60",
+         title="Regulating closed pore structure enables significantly improved sodium storage for hard carbon pyrolyzing at relatively low temperature",
+         year=2022, precursor="waste rosewood (untreated, UnT-1100)",
+         precursor_class="biomass-other",
+         pyrolysis_temp_C=1100.0, d002_nm=0.379,
+         closed_pore_note="closed pore volume 0.039 cm3/g (Table 1); untreated reference",
+         source_table_or_figure="Table 1",
+         verified=False, extraction_confidence=0.8,
+         cycling_note="untreated reference; only its 5000 mA/g rate capacity (33 mAh/g) is given, not a low-rate value -> capacity null",
+         provenance_quote=("Table 1: UnT-1100 d002 0.379 nm, closed pore volume 0.039 "
+                           "cm3/g. The chemically-treated ChT-1100 widens to 0.386 nm.")),
 
     # --- Waste wood closed pore, Nat. Commun. 2023, 10.1038/s41467-023-39637-5 ---
     dict(doi="10.1038/s41467-023-39637-5",

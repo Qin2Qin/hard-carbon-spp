@@ -12,14 +12,15 @@ structure-process-property mapping problem. Here it is treated as a data problem
 build a clean, traceable dataset and see what it says.
 
 **Jump to:** [Background](#background) · [Dataset](#the-dataset) ·
-[Pipeline](#how-the-pipeline-works) · [Schema](#schema-and-validation) ·
-[Run it](#running-it) · [Findings](#what-the-data-shows) · [Limits](#limits) ·
-[Layout](#repo-layout)
+[Model](#the-model-behind-the-synthetic-data) · [Pipeline](#how-the-pipeline-works) ·
+[Schema](#schema-and-validation) · [Run it](#running-it) ·
+[Findings](#what-the-data-shows) · [Limits](#limits) · [Layout](#repo-layout)
 
-**In short:** 26 real rows from 17 papers, every value quoted from a table or figure
-(5 human-verified, 21 flagged for review). A separate, clearly-labelled 120-row
-synthetic set lets the analysis run at scale; the analysis recovers the physics that
-was put into it. Pipeline is reproducible: `pytest`, 29 tests.
+**In short:** 27 real rows from 17 papers, every value quoted from a table or figure
+(5 human-verified, 22 flagged for review). A separate, clearly-labelled 120-row
+synthetic set is generated from a [mechanistic model](#the-model-behind-the-synthetic-data),
+so the analysis has enough rows to run; recovering the model's relationships confirms
+the analysis code works. Reproducible: `pytest`, 36 tests.
 
 ---
 
@@ -45,26 +46,57 @@ Those are the relationships the dataset is built to test.
 
 Two files, kept separate and never mixed in any headline claim.
 
-**`data/dataset.csv` (real).** 26 rows from 17 papers. Every value is quoted from a
+**`data/dataset.csv` (real).** 27 rows from 17 papers. Every value is quoted from a
 table or figure in `provenance_quote`. Five are human-verified against the source
 (the Titirici EES 2020 glucose series,
-[10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)). The other 21 were read
+[10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)). The other 22 were read
 straight from the downloaded PDFs (`src/seed_literature.py`) and sit in
 `to_review.csv` until a human checks them. Precursors run from model sugars
 (glucose, sucrose) through cellulose and lignin to whole biomass (pinecone,
 rosewood, waste wood) and non-biomass references (semicoke, phenolic resin).
 
-**`data/synthetic_dataset.csv` (synthetic).** 120 rows from documented literature
-priors. Every row is tagged `origin=synthetic_demo`, `verified=false`, and carries
-the sentinel DOI `10.0000/synthetic`. No real paper's numbers are invented here. The
-set exists so the analysis and the sanity-check harness have enough rows to run while
-the real set is small. Recovering an injected relationship from it proves the
-analysis code works; it says nothing about real carbons. The real evidence lives in
-`dataset.csv`.
+**`data/synthetic_dataset.csv` (synthetic).** 120 rows from the mechanistic model in
+`src/theory.py` (see [below](#the-model-behind-the-synthetic-data)). Every row is
+tagged `origin=synthetic_demo`, `verified=false`, and carries the sentinel DOI
+`10.0000/synthetic`. No real paper's numbers are invented here. The set gives the
+analysis and the sanity-check harness enough rows to run while the real set is small.
+Recovering the model's relationships proves the analysis code works; it says nothing
+about real carbons. The real evidence lives in `dataset.csv`.
 
 The bibliography, `data/sources.csv`, holds 48 DOI-validated papers harvested from
 OpenAlex. 23 are downloaded locally (open access, plus a few via a Wiley
 text-mining token).
+
+---
+
+## The model behind the synthetic data
+
+The synthetic rows are not random, and not hand-drawn curves. They come from a small
+mechanistic model in `src/theory.py`, built on the two-reservoir picture of sodium
+storage (Stevens & Dahn 2000; Au, Titirici et al. 2020):
+
+```
+reversible capacity = sloping capacity + plateau capacity
+```
+
+- **Sloping capacity** falls with temperature as defects, edges and heteroatom sites
+  anneal out: `C_slope(T) = slope0 · exp(-(T - 700)/τ)`.
+- **Plateau capacity** rises then falls: a sigmoid for pore formation times a sigmoid
+  for graphitisation closing those pores back up, peaking near 1500 °C.
+- **Structure** tracks temperature. d002 relaxes toward graphite (0.3354 nm) and BET
+  surface area collapses, both as exponential decays.
+- **ICE** is a balance, `ICE = C_rev / (C_rev + Q_irr)`, where the first-cycle loss
+  `Q_irr` grows with surface area (SEI) and residual oxygen.
+
+The generator draws a precursor and a temperature, evaluates the model, then adds
+parameter spread, measurement noise, and a rate confounder (higher current density
+reads a lower capacity). So the capacity volcano, the d002 contraction, and the
+ICE/surface-area link emerge from the equations rather than being asserted.
+
+**This is a toy, not a fit.** The parameters are chosen so the outputs land in
+literature ranges; they are not regressed against data. The model exists to exercise
+the analysis and to state the physics the real data is checked against. It makes no
+prediction.
 
 ---
 
@@ -118,11 +150,11 @@ pip install -r requirements.txt
 python -m src.expand_sources --max 40   # grow the bibliography from OpenAlex
 python -m src.fetch_pdfs --oa-only       # download open-access PDFs
 python -m src.seed_curated               # 5 human-verified EES rows
-python -m src.seed_literature            # 21 rows read from the PDFs
+python -m src.seed_literature            # 22 rows read from the PDFs
 python -m src.make_synthetic --n 120     # the synthetic set
 python -m src.build_dataset              # → dataset.csv + to_review.csv
 python -m src.analyze                    # → figures/ + sanity_checks.csv
-pytest                                   # 29 tests
+pytest                                   # 36 tests
 ```
 
 The automated extractor scales past the 21 hand-read rows. Set a backend in `.env`:
@@ -147,73 +179,79 @@ streamlit run app.py    # filter by precursor and temperature, target-capacity l
 
 ## What the data shows
 
-The model and most figures run on the synthetic set, with the real rows overlaid as
-gold stars. The synthetic relationships hold by construction, which is the point: it
-confirms the analysis code recovers them. The real points are directional (n=26, 17
-papers, cross-study).
+Most figures run on the synthetic set, with the real rows overlaid as gold stars. The
+synthetic relationships hold by construction; recovering them confirms the analysis
+code. Where the real data is dense enough, it now confirms them too (see
+[Sanity checks](#sanity-checks)): surface area falls with temperature (r = −0.75,
+n=6), ICE falls with surface area (r = −1.0, n=3), and the real capacity peak lands
+near 1225 °C.
 
 **Reversible capacity vs pyrolysis temperature.** A rise then a fall, peaking near
-1450 °C. The 19 real points with a capacity span 700-2000 °C and trace the same shape
-on their own: a single-study sucrose series anchors 700 °C (193 mAh/g) and 2000 °C
-(139 mAh/g), and the optimised samples peak in between (vanadium-glucose 420,
-waste-wood 430).
+1400 °C in the model. The 19 real points span 700-2000 °C and trace the same shape on
+their own: a single-study sucrose series anchors 700 °C (193 mAh/g) and 2000 °C (139),
+with optimised samples peaking in between (vanadium-glucose 420, waste-wood 430).
 
 ![capacity vs temperature](figures/03_capacity_vs_temperature.png)
 
-**ICE vs surface area.** ICE climbs as BET area drops. Only three real rows report
-both, and they bracket the trend: 382 m²/g at 39% ICE (EES G1000) against 40-48 m²/g
-at 81-85% (pinecone, ultramicroporous carbon). The high-surface point sits below the
-synthetic curve, which is a real hint that oxygen and defects (G1000 carries 5.9 at%
-O) cost first-cycle efficiency on top of surface area. BET-and-ICE co-reporting is
-rare in the literature, so this overlay stays sparse until more rows are verified.
+**ICE vs surface area.** ICE climbs as BET area drops. Three real rows report both,
+and they bracket the trend: 382 m²/g at 39% ICE (EES G1000) against 40-48 m²/g at
+81-85% (pinecone, ultramicroporous carbon). The high-surface point sits below the
+model curve, a hint that oxygen and defects (G1000 carries 5.9 at% O) cost efficiency
+on top of surface area. BET-and-ICE co-reporting is rare in the literature, so this
+overlay stays sparse.
 
 ![ICE vs surface area](figures/05_ice_vs_ssa.png)
 
-**What drives what (SHAP).** Pyrolysis temperature dominates reversible capacity. BET
-surface area dominates ICE, by a wide margin (importance 8.2 against 0.7 for the next
-feature). Gradient-boosted trees, 5-fold CV R² 0.61 for capacity and 0.82 for ICE, on
-the synthetic set.
+**What drives what (SHAP).** On the synthetic set, pyrolysis temperature dominates
+reversible capacity and surface area dominates ICE, by a wide margin. Gradient-boosted
+trees, 5-fold CV R² about 0.6 (capacity) and 0.8 (ICE). This checks that the method
+recovers the model's drivers; it is not a result about real carbons.
 
 ![capacity drivers](figures/06_shap_capacity.png)
 
-**A confounder, on purpose.** Across the four real rows that report d002, spacing
-correlates *positively* with temperature (r = +0.89), the wrong sign, because one
-lignin sample at 1300 °C has an unusually wide 0.43 nm spacing. Within a single
-precursor the sign is right; pooling precursors flips it. That is why the headline
-comparisons stay inside a single precursor or a common test condition, and it is
-flagged here rather than smoothed over.
+**A confounder, in the open.** Across the five real rows that report d002, the spacing
+correlates the wrong way with temperature (r = +0.83), because one lignin sample at
+1300 °C has an unusually wide 0.43 nm spacing. At n=5 that is as much noise as signal,
+which is the point: a small cross-study sample flips a sign easily, so headline
+comparisons stay inside one precursor or a common test condition.
 
 ---
 
 ## Sanity checks
 
-If the pipeline could not reproduce the known relationships, the extraction or the
-schema would be broken. `src/analyze.py` checks the sign of each one and writes
-`figures/sanity_checks.csv`. All six come back correct on the synthetic set:
+If the analysis could not reproduce the model's relationships, the code would be
+broken. `src/analyze.py` checks each one and writes `figures/sanity_checks.csv`. Two
+kinds: monotonic relationships (check the sign of the correlation) and volcano
+relationships (check the binned-mean peak lands in the right temperature band, since a
+linear sign is meaningless for a rise-then-fall). All five pass on the synthetic set,
+and the real data agrees on three of them.
 
-| relationship | expected | synthetic r |
-|---|---|---|
-| reversible capacity vs BET SSA | − | −0.45 |
-| plateau vs pyrolysis temp | + | +0.82 |
-| plateau vs d002 | − | −0.80 |
-| plateau vs BET SSA | − | −0.55 |
-| ICE vs BET SSA | − | −0.73 |
-| d002 vs pyrolysis temp | − | −0.97 |
+| check | kind | synthetic | real |
+|---|---|---|---|
+| d002 falls with temperature | sign | r = −0.95 | r = +0.83 (n=5, confounded) |
+| surface area falls with temperature | sign | r = −0.45 | r = −0.75 (n=6) ✓ |
+| ICE falls with surface area | sign | r = −0.62 | r = −1.0 (n=3) ✓ |
+| reversible capacity peaks mid-T | peak | ~1375 °C | ~1225 °C ✓ |
+| plateau capacity peaks mid/high-T | peak | ~1375 °C | too few rows |
 
 ---
 
 ## Limits
 
-- **Small n.** 26 real rows (5 verified, 21 awaiting a human check). The headline
+- **Small n.** 27 real rows (5 verified, 22 awaiting a human check). The headline
   model numbers come from the synthetic set and are illustrative. The pipeline is the
   deliverable; the dataset grows by pointing `src/extract.py` at more PDFs.
 - **Cross-study confounders.** Capacities only compare within similar test
   conditions. The schema records cell type, current density, voltage window and
   electrolyte for that reason, and `validate.py` flags any capacity missing them.
   Headline comparisons should stay within half-cells in one current-density band.
-- **Synthetic data is a test fixture.** It encodes priors to exercise the analysis.
-  The SHAP rankings on it show the method recovers what was injected; they are not a
-  discovery about real carbons.
+- **Synthetic data is a test fixture.** It comes from the mechanistic model in
+  `src/theory.py`, not from data. The SHAP rankings on it show the method recovers the
+  model's drivers; they are not a discovery about real carbons.
+- **Structure columns are sparse.** d002 (n=5) and BET (n=7) are reported unevenly,
+  and matching a table value to the exact sample from scrambled PDF text is
+  error-prone, so only confidently-matched values were added. The mechanistic model,
+  not real density, carries the analysis demonstration.
 - **Review rows are coarser.** A few rows come from a review stating another group's
   result. They carry the review's DOI, a note that the number is cited rather than
   measured, a low confidence, and a review flag.
@@ -227,14 +265,15 @@ hard-carbon-spp/
 ├── data/
 │   ├── sources.csv            48 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 verified rows (provenance in src/seed_curated.py)
-│   ├── native_extracted.jsonl 21 rows read from the PDFs (src/seed_literature.py)
+│   ├── native_extracted.jsonl 22 rows read from the PDFs (src/seed_literature.py)
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
-│   ├── dataset.csv            validated real dataset (26 rows, 17 papers)
+│   ├── dataset.csv            validated real dataset (27 rows, 17 papers)
 │   ├── to_review.csv          rows awaiting a human check
 │   ├── pdf_fetch_log.csv      what downloaded, what needs manual access
 │   └── raw/                   PDFs (gitignored)
 ├── src/
 │   ├── schema.py              record model + two-tier validation
+│   ├── theory.py              mechanistic model behind the synthetic data
 │   ├── fetch_pdfs.py          OA + institutional PDF retrieval
 │   ├── expand_sources.py      grow the bibliography from OpenAlex
 │   ├── extract.py             PDF → LLM → schema JSON with provenance
@@ -246,7 +285,7 @@ hard-carbon-spp/
 │   └── analyze.py             EDA + sanity checks + SHAP + figures
 ├── notebooks/analysis.ipynb   the narrative, run end to end
 ├── figures/
-└── tests/                     29 tests (schema, validation, generator, build)
+└── tests/                     36 tests (schema, validation, model, generator, build)
 ```
 
 ---
