@@ -4,7 +4,8 @@ pandas>=2.0
 numpy>=1.24
 
 # Extraction
-anthropic>=0.40        # LLM extraction client
+anthropic>=0.40        # LLM extraction client (Anthropic provider)
+openai>=1.40           # OpenRouter / OpenAI-compatible provider (e.g. DeepSeek)
 pymupdf>=1.23          # PDF -> text
 
 # Analysis

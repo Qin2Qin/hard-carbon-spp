@@ -37,8 +37,14 @@ from .config import load_dotenv
 from .schema import HardCarbonRecord
 from .validate import check_record
 
-DEFAULT_MODEL = os.environ.get("EXTRACT_MODEL", "claude-sonnet-4-6")
-MAX_CHARS = 120_000  # keep the prompt bounded; most papers are well under this
+DEFAULT_PROVIDER = os.environ.get("EXTRACT_PROVIDER", "anthropic")
+_MODEL_DEFAULTS = {"anthropic": "claude-sonnet-4-6",
+                   "openrouter": "deepseek/deepseek-v4-pro"}
+DEFAULT_MODEL = os.environ.get("EXTRACT_MODEL") or _MODEL_DEFAULTS.get(
+    DEFAULT_PROVIDER, "claude-sonnet-4-6")
+PROVIDER_KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+OPENROUTER_BASE = "https://openrouter.ai/api/v1"
+MAX_CHARS = 300_000  # bounded prompt; fits full reviews within v4-pro's 1M context
 
 EXTRACTION_SYSTEM = """\
 You extract structured data from sodium-ion hard-carbon battery papers for a \
@@ -113,8 +119,59 @@ def build_tool() -> dict:
     }
 
 
+def _openai_tool(tool: dict) -> dict:
+    """Convert an Anthropic-style tool to OpenAI/OpenRouter function format."""
+    return {"type": "function", "function": {
+        "name": tool["name"], "description": tool["description"],
+        "parameters": tool["input_schema"]}}
+
+
+def _call_anthropic(system: str, user: str, tool: dict, model: str, api_key: str) -> list:
+    import anthropic
+    client = anthropic.Anthropic(api_key=api_key)
+    resp = client.messages.create(
+        model=model, max_tokens=8192,
+        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+        tools=[{**tool, "cache_control": {"type": "ephemeral"}}],
+        tool_choice={"type": "tool", "name": tool["name"]},
+        messages=[{"role": "user", "content": user}],
+    )
+    for block in resp.content:
+        if getattr(block, "type", None) == "tool_use" and block.name == tool["name"]:
+            return block.input.get("samples", [])
+    return []
+
+
+def _call_openrouter(system: str, user: str, tool: dict, model: str, api_key: str) -> list:
+    import openai
+    client = openai.OpenAI(api_key=api_key, base_url=OPENROUTER_BASE)
+    resp = client.chat.completions.create(
+        model=model, max_tokens=8192,
+        messages=[{"role": "system", "content": system},
+                  {"role": "user", "content": user}],
+        tools=[_openai_tool(tool)],
+        tool_choice={"type": "function", "function": {"name": tool["name"]}},
+    )
+    msg = resp.choices[0].message
+    if msg.tool_calls:
+        try:
+            return json.loads(msg.tool_calls[0].function.arguments).get("samples", [])
+        except (json.JSONDecodeError, AttributeError):
+            return []
+    # Some models answer in prose despite tool_choice; salvage a JSON object.
+    if msg.content:
+        m = re.search(r"\{.*\}", msg.content, re.S)
+        if m:
+            try:
+                return json.loads(m.group(0)).get("samples", [])
+            except json.JSONDecodeError:
+                return []
+    return []
+
+
 def extract_from_text(text: str, doi: str, title: str, year: int,
-                      client, model: str = DEFAULT_MODEL) -> list[dict]:
+                      model: str = DEFAULT_MODEL, provider: str = DEFAULT_PROVIDER,
+                      api_key: str | None = None) -> list[dict]:
     """Call the LLM and return a list of raw sample dicts (provenance overwritten)."""
     text = text[:MAX_CHARS]
     tool = build_tool()
@@ -122,19 +179,8 @@ def extract_from_text(text: str, doi: str, title: str, year: int,
         f"Paper DOI: {doi}\nTitle: {title}\nYear: {year}\n\n"
         f"Extract every hard-carbon sample reported below.\n\n=== PAPER TEXT ===\n{text}"
     )
-    resp = client.messages.create(
-        model=model,
-        max_tokens=8192,
-        system=[{"type": "text", "text": EXTRACTION_SYSTEM,
-                 "cache_control": {"type": "ephemeral"}}],
-        tools=[{**tool, "cache_control": {"type": "ephemeral"}}],
-        tool_choice={"type": "tool", "name": "record_samples"},
-        messages=[{"role": "user", "content": user}],
-    )
-    samples = []
-    for block in resp.content:
-        if getattr(block, "type", None) == "tool_use" and block.name == "record_samples":
-            samples = block.input.get("samples", [])
+    caller = _call_openrouter if provider == "openrouter" else _call_anthropic
+    samples = caller(EXTRACTION_SYSTEM, user, tool, model, api_key)
     # Provenance we trust comes from sources.csv, not the model.
     for s in samples:
         s["doi"], s["title"], s["year"] = doi, title, year
@@ -153,7 +199,8 @@ def slug(doi: str) -> str:
 
 
 def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
-        model: str = DEFAULT_MODEL, limit: int | None = None, dry_run: bool = False):
+        model: str = DEFAULT_MODEL, provider: str = DEFAULT_PROVIDER,
+        limit: int | None = None, dry_run: bool = False):
     sources = load_sources(sources_csv)
     by_slug = {slug(r["doi"]): r for r in sources}
 
@@ -188,14 +235,13 @@ def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
         print("No PDFs to process. Put source PDFs in", pdf_dir)
         return []
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    key_env = PROVIDER_KEY_ENV.get(provider, "ANTHROPIC_API_KEY")
+    api_key = os.environ.get(key_env)
     if not api_key:
-        print("\nANTHROPIC_API_KEY not set. Add it to .env or the environment, then "
-              "rerun. (Use --dry-run to inspect matching without a key.)")
+        print(f"\n{key_env} not set. Add it to .env or the environment, then rerun. "
+              f"(Use --dry-run to inspect matching without a key.)")
         return []
-
-    import anthropic
-    client = anthropic.Anthropic(api_key=api_key)
+    print(f"Extracting with provider={provider}, model={model}\n")
 
     all_rows, n_ok, n_bad = [], 0, 0
     for p, r in jobs:
@@ -205,7 +251,8 @@ def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
             continue
         try:
             samples = extract_from_text(text, r["doi"], r.get("title", ""),
-                                        int(r.get("year") or 0), client, model)
+                                        int(r.get("year") or 0), model=model,
+                                        provider=provider, api_key=api_key)
         except Exception as e:
             print(f"  ! {p.name}: extraction call failed: {e}")
             continue
@@ -229,17 +276,22 @@ def run(pdf_dir: Path, sources_csv: Path, out_path: Path,
 
 
 def main():
-    load_dotenv()
+    load_dotenv()  # must run before reading provider/model so .env wins
+    provider = os.environ.get("EXTRACT_PROVIDER", "anthropic")
+    model = os.environ.get("EXTRACT_MODEL") or _MODEL_DEFAULTS.get(provider, "claude-sonnet-4-6")
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pdf-dir", default="data/raw", type=Path)
     ap.add_argument("--sources", default="data/sources.csv", type=Path)
     ap.add_argument("--out", default="data/extracted.jsonl", type=Path)
-    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--provider", default=provider,
+                    choices=["anthropic", "openrouter"])
+    ap.add_argument("--model", default=model)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true",
                     help="show which PDFs match which sources; make no API calls")
     args = ap.parse_args()
-    run(args.pdf_dir, args.sources, args.out, args.model, args.limit, args.dry_run)
+    run(args.pdf_dir, args.sources, args.out, args.model, args.provider,
+        args.limit, args.dry_run)
 
 
 if __name__ == "__main__":
