@@ -21,7 +21,7 @@ Background on the field, the groups working on it, and the related literature is
 [Findings](#what-the-data-shows) · [Limits](#limits) · [Layout](#repo-layout)
 
 **In short:** 183 real rows from 58 papers, every value quoted from a table or figure
-(5 human-verified, 178 flagged for review; most extracted by Claude Code subagents). An
+(5 human-verified, 178 flagged for review; most from an automated LLM extraction pass). An
 automated [provenance check](#provenance-check) finds every row's reported value back in
 its source PDF (85% by a verbatim quote, the rest as the table value), with zero rows
 left untraceable. A separate, clearly-labelled 120-row synthetic set is generated from a
@@ -63,8 +63,8 @@ Two files, kept separate and never mixed in any headline claim.
 table or figure in `provenance_quote`. Five are human-verified against the source
 (the Titirici EES 2020 glucose series,
 [10.1039/D0EE01363C](https://doi.org/10.1039/D0EE01363C)). 22 more were read by hand
-from the PDFs (`src/seed_literature.py`). The rest were extracted by ten Claude Code
-subagents reading the downloaded corpus, each held to the same null-if-unstated rule.
+from the PDFs (`src/seed_literature.py`). The rest came from an automated LLM extraction
+pass over the downloaded corpus, held to the same null-if-unstated rule.
 The 178 unverified rows sit in `to_review.csv` until a human checks them. Precursors
 run from model sugars through cellulose and lignin to whole biomass and non-biomass
 references.
@@ -203,9 +203,9 @@ files, so a reviewer can rebuild `dataset.csv` and every figure without any keys
 downloaded PDFs in `data/raw/` (gitignored), and its result already ships as the
 `quote_found` column.
 
-The automated extractor scales past the 27 seed rows. Set a backend in `.env`:
-`EXTRACT_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`, or `EXTRACT_PROVIDER=openrouter`
-with `OPENROUTER_API_KEY` (any model, Claude or DeepSeek). Then:
+The automated extractor scales past the 27 seed rows. It calls an LLM with a forced
+tool-call; set the provider and API key in `.env` (`src/extract.py` lists the supported
+backends). Then:
 
 ```bash
 python -m src.extract --dry-run          # show which PDFs map to which sources
@@ -291,13 +291,13 @@ and at the current dataset size the real data agrees on all five.
 - **Synthetic data is a test fixture.** It comes from the mechanistic model in
   `src/theory.py`, not from data. The SHAP rankings on it show the method recovers the
   model's drivers; they are not a discovery about real carbons.
-- **Extraction errors will exist.** The subagents were held to the null-if-unstated
-  rule and quote a source for each value, but reading 60+ papers from PDF text at
+- **Extraction errors will exist.** The extractor was held to the null-if-unstated
+  rule and quotes a source for each value, but reading 60+ papers from PDF text at
   scale produces some wrong numbers and some wrong sample-to-value matches. The
   human-verification pass on `to_review.csv` is what turns these into trusted rows.
 - **Some downloads are junk.** About 15 of the 85 downloaded files are CAPTCHA or
   landing-page stubs or journal cover pages, and a few filenames map to a different
-  DOI than their content. The subagents skipped the stubs and flagged the
+  DOI than their content. The extraction pass skipped the stubs and flagged the
   mismatches, so the corpus needs a cleanup pass before the next extraction run.
 - **Review rows are coarser.** A few rows come from a review stating another group's
   result. They carry the review's DOI, a note that the number is cited rather than
@@ -313,7 +313,7 @@ hard-carbon-spp/
 │   ├── sources.csv            858 papers (DOI, title, year, precursor)
 │   ├── curated_seed.jsonl     5 verified rows (provenance in src/seed_curated.py)
 │   ├── native_extracted.jsonl 22 rows read from the PDFs (src/seed_literature.py)
-│   ├── extracted.jsonl        232 rows from the subagent extraction run
+│   ├── extracted.jsonl        232 rows from the automated extraction run
 │   ├── synthetic_dataset.csv  120 labelled synthetic rows
 │   ├── dataset.csv            validated real dataset (183 rows, 58 papers, quote_found grade)
 │   ├── to_review.csv          rows awaiting a human check
