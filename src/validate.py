@@ -113,6 +113,9 @@ def validate_records(records: list[dict]) -> tuple[list[dict], pd.DataFrame]:
     seen_ids: dict[str, int] = {}
 
     for i, rec in enumerate(records):
+        # Drop internal bookkeeping keys the schema does not know about
+        # (record_id and flag annotations added downstream).
+        rec = {k: v for k, v in rec.items() if k not in {"record_id", "_flags"}}
         row = {"index": i, "doi": rec.get("doi"), "schema_ok": True,
                "schema_error": "", "n_flags": 0, "flags": "",
                "duplicate_of": "", "needs_review": False}
