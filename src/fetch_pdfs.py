@@ -65,11 +65,22 @@ PUBLISHER_BY_PREFIX = {
 }
 
 
-def _get(url: str, headers: dict | None = None, binary: bool = False):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        data = r.read()
-        return data if binary else json.loads(data.decode("utf-8"))
+def _get(url: str, headers: dict | None = None, binary: bool = False, retries: int = 2):
+    """GET with a couple of retries on transient errors (dropped connections,
+    timeouts). Raises the last error if all attempts fail."""
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                data = r.read()
+                return data if binary else json.loads(data.decode("utf-8"))
+        except urllib.error.HTTPError:
+            raise                         # a real HTTP status; let the caller decide
+        except Exception as e:            # dropped connection, timeout, JSON error
+            last = e
+            time.sleep(0.7 * (attempt + 1))
+    raise last
 
 
 def publisher_for(doi: str) -> str:
@@ -121,7 +132,7 @@ def resolve_oa(doi: str, email: str = DEFAULT_EMAIL) -> dict:
             candidates.append(best["pdf_url"])
         if candidates:
             out["pdf_url"] = sorted(set(candidates), key=_host_score, reverse=True)[0]
-    except (urllib.error.URLError, json.JSONDecodeError, ValueError):
+    except Exception:
         pass
 
     # Unpaywall: independent OA index, often finds a PDF OpenAlex misses.
@@ -183,7 +194,7 @@ def fetch_wiley(doi: str, dest: Path) -> bool:
 def download(url: str, dest: Path) -> bool:
     try:
         data = _get(url, binary=True)
-    except urllib.error.URLError:
+    except Exception:
         return False
     # Guard against landing-page HTML served instead of a PDF.
     if data[:4] != b"%PDF" and not url.lower().endswith(".pdf"):
@@ -205,7 +216,7 @@ def fetch_all(sources_csv: Path, out_dir: Path, oa_only: bool = False) -> list[d
         rows = [r for r in csv.DictReader(f) if r.get("doi", "").strip()]
 
     log = []
-    for r in rows:
+    for i, r in enumerate(rows, 1):
         doi = r["doi"].strip()
         dest = out_dir / f"{slug(doi)}.pdf"
         rec = {"doi": doi, "publisher": publisher_for(doi),
@@ -216,28 +227,35 @@ def fetch_all(sources_csv: Path, out_dir: Path, oa_only: bool = False) -> list[d
             log.append(rec)
             continue
 
-        info = resolve_oa(doi)
-        rec["publisher"] = info["publisher"] or rec["publisher"]
-        rec["pdf_url"] = info["pdf_url"] or ""
+        # One bad response must not kill a run over hundreds of papers.
+        try:
+            info = resolve_oa(doi)
+            rec["publisher"] = info["publisher"] or rec["publisher"]
+            rec["pdf_url"] = info["pdf_url"] or ""
 
-        if info["pdf_url"] and download(info["pdf_url"], dest):
-            rec.update(status="oa_downloaded", path=str(dest))
-        elif oa_only:
-            rec.update(status="manual_needed",
-                       note=f"no OA pdf; get via {rec['publisher']} on Imperial VPN/"
-                            f"EZproxy ({ezproxy})")
-        elif rec["publisher"] == "Elsevier" and fetch_elsevier(doi, dest):
-            rec.update(status="elsevier_api", path=str(dest))
-        elif rec["publisher"] == "Wiley" and fetch_wiley(doi, dest):
-            rec.update(status="wiley_tdm", path=str(dest))
-        else:
-            hint = info["landing"] or f"https://doi.org/{doi}"
-            rec.update(status="manual_needed",
-                       note=f"{rec['publisher']}: open {hint} on Imperial VPN/EZproxy "
-                            f"({ezproxy}) and save to {dest}")
+            if info["pdf_url"] and download(info["pdf_url"], dest):
+                rec.update(status="oa_downloaded", path=str(dest))
+            elif oa_only:
+                rec.update(status="manual_needed",
+                           note=f"no OA pdf; get via {rec['publisher']} on Imperial VPN/"
+                                f"EZproxy ({ezproxy})")
+            elif rec["publisher"] == "Elsevier" and fetch_elsevier(doi, dest):
+                rec.update(status="elsevier_api", path=str(dest))
+            elif rec["publisher"] == "Wiley" and fetch_wiley(doi, dest):
+                rec.update(status="wiley_tdm", path=str(dest))
+            else:
+                hint = info["landing"] or f"https://doi.org/{doi}"
+                rec.update(status="manual_needed",
+                           note=f"{rec['publisher']}: open {hint} on Imperial VPN/EZproxy "
+                                f"({ezproxy}) and save to {dest}")
+        except Exception as e:
+            rec.update(status="error", note=str(e)[:120])
 
         log.append(rec)
-        time.sleep(0.3)  # be polite to the APIs
+        if i % 25 == 0:
+            got = sum(1 for x in log if x["path"])
+            print(f"  [{i}/{len(rows)}] resolved, {got} downloaded so far", flush=True)
+        time.sleep(0.25)  # be polite to the APIs
 
     log_path = sources_csv.parent / "pdf_fetch_log.csv"
     with open(log_path, "w", newline="", encoding="utf-8") as f:
